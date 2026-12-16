@@ -1679,7 +1679,13 @@
       if (scannerSession) return;
       const video = document.getElementById('scannerVideo');
       const help = document.getElementById('scannerHelp');
-      if (!navigator.mediaDevices?.getUserMedia) {
+      const openedFromFile = ['file:', 'content:'].includes(location.protocol);
+      const fileHelp = 'Open SmartStock from its HTTPS website in Chrome. Camera access may be blocked when opening index.html from a file manager.';
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+        if (openedFromFile || !window.isSecureContext) {
+          help.textContent = openedFromFile ? fileHelp : 'Open SmartStock using HTTPS to enable the camera.';
+          return;
+        }
         help.textContent = 'Camera access is unavailable in this browser. Use a USB scanner or enter the barcode below.';
         return;
       }
@@ -1690,10 +1696,12 @@
       document.getElementById('stopCamera').disabled = false;
       help.textContent = 'Starting camera…';
       let errorMessage = 'Could not load the barcode decoder. Reload the page or enter the barcode below.';
+      let cameraRequested = false;
       try {
         const decoder = await createScannerDecoder();
         if (scannerSession !== session) return;
         errorMessage = 'Could not start the camera. Check that it is connected and available.';
+        cameraRequested = true;
         const stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: 'environment' } },
           audio: false
@@ -1703,6 +1711,7 @@
           return;
         }
         session.stream = stream;
+        errorMessage = 'Could not show the camera preview. Tap Start camera scanner to retry.';
         video.srcObject = stream;
         await video.play();
         if (scannerSession !== session) return;
@@ -1714,10 +1723,11 @@
         scanFrameLoop(session, decoder, video);
       } catch (error) {
         if (scannerSession !== session) return;
+        const requestingCamera = !session.stream && cameraRequested;
         stopScanner();
-        if (error.name === 'NotAllowedError') {
-          errorMessage = 'Camera permission was denied. Allow camera access in browser settings and try again.';
-        } else if (error.name === 'NotFoundError') {
+        if (requestingCamera && error.name === 'NotAllowedError') {
+          errorMessage = openedFromFile ? fileHelp : 'Check camera access for this site in your browser and for the browser app in your device settings. Then try again.';
+        } else if (requestingCamera && error.name === 'NotFoundError') {
           errorMessage = 'No camera was found. Connect or enable a webcam, then try again.';
         }
         help.textContent = errorMessage;
