@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#131314">
   <meta name="description" content="SmartStock Pro — intelligent inventory management">
   <script>
@@ -967,7 +967,7 @@
     }
 
     .settings-card {
-      max-width: 760px
+      max-width: 960px
     }
 
     .settings-row {
@@ -1003,7 +1003,7 @@
       color: var(--muted)
     }
 
-    @media(min-width:761px) {
+    @media(min-width:1101px) {
       .app.sidebar-collapsed .sidebar {
         width: 0;
         padding: 0
@@ -1025,113 +1025,6 @@
 
       .layout-grid {
         grid-template-columns: 1fr
-      }
-    }
-
-    @media(max-width:760px) {
-      .sidebar {
-        width: 0;
-        padding: 0;
-        overflow: hidden;
-        transition: .2s
-      }
-
-      .sidebar.open {
-        width: 252px;
-        padding: 22px 15px;
-        box-shadow: 20px 0 50px #0f172a40
-      }
-
-      .main {
-        margin-left: 0
-      }
-
-      .topbar {
-        padding: 0 15px;
-        height: 68px
-      }
-
-      .global-search {
-        width: min(44vw, 250px)
-      }
-
-      .top-actions .icon-btn:nth-child(2) {
-        display: none
-      }
-
-      .content {
-        padding: 22px 15px 40px
-      }
-
-      .welcome {
-        align-items: flex-start;
-        flex-direction: column
-      }
-
-      .welcome h1 {
-        font-size: 23px
-      }
-
-      .stats {
-        gap: 9px
-      }
-
-      .stat {
-        padding: 14px
-      }
-
-      .stat-num {
-        font-size: 24px
-      }
-
-      .stat-top {
-        font-size: 10px
-      }
-
-      .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-
-      .product-image {
-        height: 140px
-      }
-
-      .panel {
-        padding: 15px
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr
-      }
-
-      .field.wide {
-        grid-column: auto
-      }
-    }
-
-    @media(max-width:420px) {
-      .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-
-      .product-grid {
-        grid-template-columns: 1fr 1fr
-      }
-
-      .global-search {
-        width: 38vw
-      }
-
-      .page-title {
-        font-size: 16px
-      }
-
-      .avatar {
-        display: none
-      }
-
-      .actions .btn {
-        padding: 9px 11px
       }
     }
 
@@ -1275,12 +1168,6 @@
     .stat[data-goto]:focus-visible {
       outline: 2px solid var(--blue);
       outline-offset: 2px
-    }
-
-    @media(max-width:760px) {
-      #page-dashboard .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
     }
 
     body[data-theme="dark"] {
@@ -1477,7 +1364,7 @@
       box-shadow: 0 0 0 3px #8ab4f833
     }
 
-    @media(min-width:761px) {
+    @media(min-width:1101px) {
       .app.sidebar-collapsed .sidebar {
         width: 72px;
         padding: 18px 8px
@@ -1518,6 +1405,156 @@
         margin-left: 72px
       }
     }
+
+    .drawer-backdrop { display: none }
+
+    @media (max-width: 1100px) {
+      :root {
+        --gutter: clamp(12px, 3vw, 24px);
+        --left: max(var(--gutter), env(safe-area-inset-left));
+        --right: max(var(--gutter), env(safe-area-inset-right))
+      }
+
+      .main { margin-left: 0 }
+      .sidebar {
+        width: min(290px, 86vw);
+        padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)) var(--left);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform .18s ease
+      }
+      .sidebar.open { visibility: visible; transform: none }
+      .sidebar.open + .drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 19;
+        background: #0f172a99
+      }
+      body:has(.sidebar.open, .modal-bg.open) { overflow: hidden }
+      .topbar {
+        height: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: max(8px, env(safe-area-inset-top)) var(--right) 10px var(--left)
+      }
+      .top-left, .top-actions { gap: 4px }
+      .top-left .eyebrow, .avatar { display: none }
+      .page-title { font-size: 16px; line-height: 1.2 }
+      .global-search { grid-column: 1 / -1; grid-row: 2; width: 100% }
+      .global-search input, .toolbar select, .field :is(input, select, textarea) {
+        font-size: 16px;
+        min-height: 44px;
+        min-width: 0
+      }
+      .btn, .chip, .link-btn, #installApp, .nav button { min-height: 44px }
+      .icon-btn, .small-btn, .close, .view-switch button {
+        min-width: 44px;
+        min-height: 44px;
+        flex-shrink: 0
+      }
+      .content { padding: 20px var(--right) max(32px, env(safe-area-inset-bottom)) var(--left) }
+      .welcome, .panel-head, .actions, .product-bottom { flex-wrap: wrap }
+      .welcome { align-items: flex-start; gap: 12px }
+      .welcome h1 { font-size: 25px }
+      .panel { min-width: 0; padding: var(--gutter) }
+      .panel-head { gap: 6px 12px }
+      .stat { padding: 14px }
+      .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)) }
+      .product-image { height: 135px }
+      .product-card h3 { white-space: normal }
+      .product-card, .field, .table-product > div { min-width: 0 }
+      .product-card, .table td, .movement-row, .modal-head { overflow-wrap: anywhere }
+      .toolbar-right { width: 100% }
+      .toolbar-right select { flex: 1 }
+      .filters { max-width: 100%; flex-wrap: nowrap; overflow-x: auto }
+      .chip { flex: none }
+
+      .table { display: block; min-width: 0 }
+      .table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden
+      }
+      .table tbody { display: grid; gap: 10px }
+      .table tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface)
+      }
+      .table td { padding: 0; border: 0 }
+      .table td:first-child, .table td:last-child { grid-column: 1 / -1 }
+      .table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 5px
+      }
+      .table td:last-child { display: flex; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px }
+      .table td:last-child button:last-child { margin-left: auto }
+      .table-product strong { font-size: 16px }
+      .table-product small, .attention-info small { font-size: 12px }
+      .modal-bg { padding: env(safe-area-inset-top) var(--right) 0 var(--left) }
+      .modal { max-height: 94dvh; overscroll-behavior: contain }
+      .modal-body, .modal-head, .modal-foot { padding: 16px }
+      .modal-foot, .modal-foot-right { flex-wrap: wrap }
+      .modal-foot-right { margin-left: auto }
+      .field label, .modal-head p { font-size: 12px }
+      .modal-foot { padding-bottom: max(16px, env(safe-area-inset-bottom)) }
+      .scanner-frame { height: clamp(140px, 28dvh, 245px) }
+      .toast { bottom: max(16px, env(safe-area-inset-bottom)); right: var(--right) }
+    }
+
+    @media (max-width: 540px) {
+      .actions { width: 100% }
+      .actions .btn { flex: 1 }
+      .stats { gap: 8px }
+      #page-dashboard .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .stats > :first-child { grid-column: 1 / -1 }
+      .stat-num { font-size: 26px }
+      .attention-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px 8px }
+      .attention-item .stock-tag { grid-column: 2; justify-self: start }
+      .attention-item button { grid-column: 3; grid-row: 1 / 3 }
+      .settings-row { align-items: flex-start; flex-direction: column; gap: 8px }
+      .settings-row .btn { width: 100% }
+      .form-grid { grid-template-columns: minmax(0, 1fr) }
+      .modal-bg { align-items: flex-end; padding-inline: 0 }
+      .modal { border-radius: 18px 18px 0 0; max-height: calc(100dvh - max(8px, env(safe-area-inset-top))) }
+      .modal-body, .modal-head, .modal-foot { padding-inline: var(--left) var(--right) }
+      .modal-body:last-child { padding-bottom: max(20px, env(safe-area-inset-bottom)) }
+      .scan-entry { flex-direction: column }
+      .scan-actions .btn { flex: 1 }
+    }
+
+    @media (min-height: 520px) and (max-width: 1100px) {
+      .modal, .modal form {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden
+      }
+      .modal-body { overflow-y: auto; overscroll-behavior: contain }
+      .modal-head, .modal-foot { flex: none }
+    }
+
+    @media (max-height: 520px) and (max-width: 1100px) {
+      .topbar { position: static }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar, .main { transition: none }
+    }
   </style>
 </head>
 
@@ -1547,6 +1584,7 @@
           scanning · Open Food Facts</div>
       </div>
     </aside>
+    <div class="drawer-backdrop" aria-hidden="true"></div>
     <main class="main">
       <header class="topbar">
         <div class="top-left"><button class="icon-btn sidebar-toggle" id="menuBtn" type="button" aria-label="Show sidebar" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
@@ -1555,7 +1593,7 @@
             <div class="page-title" id="pageTitle">Overview</div>
           </div>
         </div>
-        <div class="global-search"><input id="globalSearch" placeholder="Search products, barcode..."
+        <div class="global-search"><input id="globalSearch" type="search" enterkeyhint="search" aria-label="Search products or barcode" placeholder="Search products, barcode..."
             autocomplete="off"></div>
         <div class="top-actions"><button id="installApp" type="button">＋ Install app</button><button class="icon-btn"
             id="notifyBtn" title="Stock alerts">♧</button><button class="icon-btn" id="themeBtn"
@@ -1624,13 +1662,13 @@
           </div>
           <div class="toolbar">
             <div class="filters" id="categoryFilters"></div>
-            <div class="toolbar-right"><select id="sortSelect">
+            <div class="toolbar-right"><select id="sortSelect" aria-label="Sort products">
                 <option value="name">Sort: Name</option>
                 <option value="qtyAsc">Stock: Low to high</option>
                 <option value="qtyDesc">Stock: High to low</option>
                 <option value="priceDesc">Price: High to low</option>
               </select>
-              <div class="view-switch"><button class="active" id="gridView">▦</button><button id="tableView">☷</button>
+              <div class="view-switch"><button class="active" id="gridView" aria-label="Grid view">▦</button><button id="tableView" aria-label="List view">☷</button>
               </div>
             </div>
           </div>
@@ -1719,21 +1757,21 @@
     </main>
   </div>
   <div class="modal-bg" id="productModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <div>
           <h2 id="modalTitle">Add product</h2>
           <p id="modalSubtitle">Enter product and stock information</p>
-        </div><button class="close" id="closeModal">✕</button>
+        </div><button class="close" id="closeModal" aria-label="Close product details">✕</button>
       </div>
       <form id="productForm">
         <div class="modal-body"><input type="hidden" id="pId">
           <div class="form-grid">
-            <div class="field"><label>PRODUCT NAME *</label><input id="pName" required placeholder="e.g. Basmati Rice">
+            <div class="field"><label for="pName">PRODUCT NAME *</label><input id="pName" required placeholder="e.g. Basmati Rice">
             </div>
-            <div class="field"><label>BARCODE / SKU</label><input id="pBarcode" placeholder="Scan or enter barcode">
+            <div class="field"><label for="pBarcode">BARCODE / SKU</label><input id="pBarcode" autocapitalize="none" spellcheck="false" placeholder="Scan or enter barcode">
             </div>
-            <div class="field"><label>CATEGORY *</label><select id="pCategory">
+            <div class="field"><label for="pCategory">CATEGORY *</label><select id="pCategory">
                 <option value="dairy">Dairy</option>
                 <option value="grains">Grains & Pulses</option>
                 <option value="produce">Fresh Produce</option>
@@ -1741,7 +1779,7 @@
                 <option value="spices">Spices & Oils</option>
                 <option value="other">Others</option>
               </select></div>
-            <div class="field"><label>UNIT *</label><select id="pUnit">
+            <div class="field"><label for="pUnit">UNIT *</label><select id="pUnit">
                 <option value="pcs">Pieces (pcs)</option>
                 <option value="kg">Kilograms (kg)</option>
                 <option value="g">Grams (g)</option>
@@ -1750,21 +1788,21 @@
                 <option value="pack">Pack</option>
                 <option value="box">Box</option>
               </select></div>
-            <div class="field"><label>CURRENT STOCK *</label><input id="pQty" type="number" min="0" step="any" required
+            <div class="field"><label for="pQty">CURRENT STOCK *</label><input id="pQty" type="number" inputmode="decimal" min="0" step="any" required
                 placeholder="0"></div>
-            <div class="field"><label>MINIMUM STOCK ALERT *</label><input id="pMin" type="number" min="0" step="any"
+            <div class="field"><label for="pMin">MINIMUM STOCK ALERT *</label><input id="pMin" type="number" inputmode="decimal" min="0" step="any"
                 required placeholder="5"></div>
-            <div class="field"><label>PURCHASE PRICE (₹)</label><input id="pCost" type="number" min="0" step="0.01"
+            <div class="field"><label for="pCost">PURCHASE PRICE (₹)</label><input id="pCost" type="number" inputmode="decimal" min="0" step="0.01"
                 placeholder="0.00"></div>
-            <div class="field"><label>SELLING PRICE (₹)</label><input id="pPrice" type="number" min="0" step="0.01"
+            <div class="field"><label for="pPrice">SELLING PRICE (₹)</label><input id="pPrice" type="number" inputmode="decimal" min="0" step="0.01"
                 placeholder="0.00"></div>
-            <div class="field"><label>SUPPLIER / BRAND</label><input id="pSupplier" placeholder="Supplier or brand">
+            <div class="field"><label for="pSupplier">SUPPLIER / BRAND</label><input id="pSupplier" placeholder="Supplier or brand">
             </div>
-            <div class="field"><label>EXPIRY DATE</label><input id="pExpiry" type="date"></div>
+            <div class="field"><label for="pExpiry">EXPIRY DATE</label><input id="pExpiry" type="date"></div>
             <input id="pImage" type="hidden">
-            <div class="field wide"><label>UPLOAD PRODUCT IMAGE</label><input id="pImageFile" type="file"
+            <div class="field wide"><label for="pImageFile">UPLOAD PRODUCT IMAGE</label><input id="pImageFile" type="file"
                 accept="image/*"></div>
-            <div class="field wide"><label>DESCRIPTION / NOTES</label><textarea id="pNotes" rows="3"
+            <div class="field wide"><label for="pNotes">DESCRIPTION / NOTES</label><textarea id="pNotes" rows="3"
                 placeholder="Product details, storage notes, specifications..."></textarea></div>
           </div>
         </div>
@@ -1777,12 +1815,12 @@
     </div>
   </div>
   <div class="modal-bg" id="scannerModal">
-    <div class="modal scan-modal">
+    <div class="modal scan-modal" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
       <div class="modal-head">
         <div>
-          <h2>Scan product barcode</h2>
+          <h2 id="scannerTitle">Scan product barcode</h2>
           <p>Scan an item to record a purchase or sale.</p>
-        </div><button class="close" id="closeScanner">✕</button>
+        </div><button class="close" id="closeScanner" aria-label="Close scanner">✕</button>
       </div>
       <div class="modal-body">
         <div class="scanner-frame"><video id="scannerVideo" playsinline muted></video>
@@ -1791,9 +1829,9 @@
         </div>
         <div class="scan-actions"><button class="btn primary" id="startCamera">Start camera scanner</button><button
             class="btn secondary" id="stopCamera" disabled>Stop camera</button></div>
-        <div class="notice" id="scannerHelp">Allow camera access when prompted, or enter a barcode below.</div>
-        <div class="field" style="margin-top:15px"><label>BARCODE NUMBER (also supports USB barcode scanners)</label>
-          <div class="scan-entry"><input id="manualBarcode" inputmode="numeric" autocomplete="off"
+        <div class="notice" id="scannerHelp" role="status">Allow camera access when prompted, or enter a barcode below.</div>
+        <div class="field" style="margin-top:15px"><label for="manualBarcode">BARCODE NUMBER (also supports USB barcode scanners)</label>
+          <div class="scan-entry"><input id="manualBarcode" enterkeyhint="go" autocapitalize="none" spellcheck="false" autocomplete="off"
               placeholder="Scan with a USB scanner or type barcode"><button class="btn primary" id="submitBarcode">Find
               product</button></div>
         </div>
@@ -1809,23 +1847,23 @@
     </div>
   </div>
   <div class="modal-bg" id="stockActionModal">
-    <div class="modal" style="width:min(520px,100%)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stockActionTitle" style="width:min(520px,100%)">
       <div class="modal-head">
         <div>
           <h2 id="stockActionTitle">Record stock movement</h2>
           <p id="stockActionProduct">Product</p>
-        </div><button class="close" id="closeStockAction">✕</button>
+        </div><button class="close" id="closeStockAction" aria-label="Close stock movement">✕</button>
       </div>
       <form id="stockActionForm">
         <div class="modal-body">
           <div class="stock-current" id="stockCurrent">Current stock: —</div>
-          <div class="field"><label>TRANSACTION TYPE</label><select id="stockActionType">
+          <div class="field"><label for="stockActionType">TRANSACTION TYPE</label><select id="stockActionType">
               <option value="purchase">Purchase / Stock in (+)</option>
               <option value="sale">Sale / Stock out (−)</option>
             </select></div>
-          <div class="field" style="margin-top:14px"><label>QUANTITY *</label><input id="stockActionQty" type="number"
+          <div class="field" style="margin-top:14px"><label for="stockActionQty">QUANTITY *</label><input id="stockActionQty" type="number" inputmode="decimal"
               min="0.001" step="any" value="1" required></div>
-          <div class="field" style="margin-top:14px"><label>NOTE (OPTIONAL)</label><input id="stockActionNote"
+          <div class="field" style="margin-top:14px"><label for="stockActionNote">NOTE (OPTIONAL)</label><input id="stockActionNote"
               maxlength="120" placeholder="Invoice number, customer, reason..."></div>
           <p class="muted" id="stockActionPreview" style="font-size:12px;margin:12px 0 0"></p>
         </div>
@@ -1835,9 +1873,7 @@
       </form>
     </div>
   </div>
-  <div class="toast" id="toast"></div>
-  <script defer src="./vendor/zxing-reader-bytes.js"></script>
-  <script defer src="./vendor/barcode-detector-3.2.6.js"></script>
+  <div class="toast" id="toast" role="status"></div>
   <script>
     const KEY = 'colorful_stock_inventory_v2';
     const categories = { dairy: { label: 'Dairy', emoji: '🥛', color: '#60a5fa' }, grains: { label: 'Grains & Pulses', emoji: '🌾', color: '#f59e0b' }, produce: { label: 'Fresh Produce', emoji: '🥬', color: '#10b981' }, snacks: { label: 'Snacks & Drinks', emoji: '🧃', color: '#a78bfa' }, spices: { label: 'Spices & Oils', emoji: '🌶️', color: '#f87171' }, other: { label: 'Others', emoji: '🏷️', color: '#94a3b8' } };
@@ -1860,8 +1896,11 @@
     function badge(p) { let st = status(p); return `<span class="stock-tag ${st === 'critical' ? 'tag-critical' : st === 'low' ? 'tag-low' : 'tag-good'}">${st === 'critical' ? 'CRITICAL' : st === 'low' ? 'LOW STOCK' : 'IN STOCK'}</span>` }
     const app = document.querySelector('.app'), sidebar = document.getElementById('sidebar'), menuBtn = document.getElementById('menuBtn'), sidebarMenuBtn = document.getElementById('sidebarMenuBtn');
     function syncSidebarToggle() {
-      let mobile = window.matchMedia('(max-width: 760px)').matches;
+      const mobile = window.matchMedia('(max-width: 1100px)').matches;
+      if (!mobile) sidebar.classList.remove('open');
       let expanded = mobile ? sidebar.classList.contains('open') : !app.classList.contains('sidebar-collapsed');
+      sidebar.inert = mobile && !expanded;
+      document.querySelector('.main').inert = mobile && expanded;
       menuBtn.hidden = mobile ? expanded : true;
       sidebarMenuBtn.hidden = mobile ? !expanded : false;
       [menuBtn, sidebarMenuBtn].forEach(button => {
@@ -1869,13 +1908,32 @@
         button.setAttribute('aria-label', expanded ? 'Hide sidebar' : 'Show sidebar')
       })
     }
-    function navigate(next) { page = next; document.querySelectorAll('.section').forEach(x => x.classList.remove('active')); document.getElementById('page-' + next).classList.add('active'); document.querySelectorAll('.nav [data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === next)); document.getElementById('pageTitle').textContent = ({ dashboard: 'Overview', products: 'All products', critical: 'Critical stock', low: 'Low stock', settings: 'Settings & data' })[next]; sidebar.classList.remove('open'); syncSidebarToggle(); render() }
+    function navigate(next) { if (page !== next) window.scrollTo(0, 0); page = next; document.querySelectorAll('.section').forEach(x => x.classList.remove('active')); document.getElementById('page-' + next).classList.add('active'); document.querySelectorAll('.nav [data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === next)); document.getElementById('pageTitle').textContent = ({ dashboard: 'Overview', products: 'All products', critical: 'Critical stock', low: 'Low stock', settings: 'Settings & data' })[next]; dismissMobileMenu(); render() }
     document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.goto)));
-    function toggleSidebar() { if (window.matchMedia('(max-width: 760px)').matches) sidebar.classList.toggle('open'); else app.classList.toggle('sidebar-collapsed'); syncSidebarToggle() }
+    function toggleSidebar() {
+      if (window.matchMedia('(max-width: 1100px)').matches) {
+        sidebar.classList.toggle('open');
+        syncSidebarToggle();
+        (sidebar.classList.contains('open') ? sidebarMenuBtn : menuBtn).focus();
+      } else {
+        app.classList.toggle('sidebar-collapsed');
+        syncSidebarToggle();
+      }
+    }
     menuBtn.onclick = sidebarMenuBtn.onclick = toggleSidebar;
+    function dismissMobileMenu() {
+      if (!sidebar.classList.contains('open')) return;
+      sidebar.classList.remove('open');
+      syncSidebarToggle();
+      menuBtn.focus();
+    }
+    document.querySelector('.drawer-backdrop').onclick = dismissMobileMenu;
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') dismissMobileMenu();
+    });
     sidebar.addEventListener('click', event => {
-      if (window.matchMedia('(min-width: 761px)').matches && app.classList.contains('sidebar-collapsed') && event.target !== sidebarMenuBtn && !sidebarMenuBtn.contains(event.target)) {
+      if (window.matchMedia('(min-width: 1101px)').matches && app.classList.contains('sidebar-collapsed') && event.target !== sidebarMenuBtn && !sidebarMenuBtn.contains(event.target)) {
         app.classList.remove('sidebar-collapsed');
         syncSidebarToggle();
         event.preventDefault();
@@ -1885,12 +1943,30 @@
     window.addEventListener('resize', syncSidebarToggle);
     syncSidebarToggle();
     document.getElementById('globalSearch').addEventListener('input', e => { search = e.target.value.toLowerCase(); navigate('products'); document.getElementById('globalSearch').focus() });
-    document.getElementById('addBtn').onclick = document.getElementById('addBtn2').onclick = document.getElementById('addNav').onclick = () => openModal();
-    function openModal(id) { let p = inventory.find(x => x.id === id) || {}; document.getElementById('productForm').reset(); document.getElementById('pId').value = p.id || ''; document.getElementById('modalTitle').textContent = id ? 'Product details & upgrade' : 'Add new product'; document.getElementById('modalSubtitle').textContent = id ? 'Edit product information, pricing and stock' : 'Add all important product information to your catalogue'; document.getElementById('deleteProductBtn').classList.toggle('hidden', !id); for (let [field, key] of Object.entries({ pName: 'name', pBarcode: 'barcode', pCategory: 'cat', pUnit: 'unit', pQty: 'qty', pMin: 'min', pCost: 'cost', pPrice: 'price', pSupplier: 'supplier', pExpiry: 'expiry', pImage: 'image', pNotes: 'notes' })) { document.getElementById(field).value = p[key] ?? (field === 'pCategory' ? 'snacks' : field === 'pUnit' ? 'pcs' : '') } document.getElementById('productModal').classList.add('open') }
-    function closeModal() { document.getElementById('productModal').classList.remove('open') }
+    document.getElementById('addBtn').onclick = document.getElementById('addBtn2').onclick = document.getElementById('addNav').onclick = () => { dismissMobileMenu(); openModal() };
+    let dialogOpener;
+    function showDialog(id) {
+      const overlay = document.getElementById(id);
+      dialogOpener = document.activeElement;
+      overlay.classList.add('open');
+      overlay.querySelector('.modal').scrollTop = 0;
+      overlay.querySelector('.modal-body').scrollTop = 0;
+      overlay.querySelector('.close').focus({ preventScroll: true });
+      app.inert = true;
+    }
+    function hideDialog(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay.classList.contains('open')) return;
+      overlay.classList.remove('open');
+      app.inert = false;
+      dialogOpener?.focus({ preventScroll: true });
+      dialogOpener = null;
+    }
+    function openModal(id) { let p = inventory.find(x => x.id === id) || {}; document.getElementById('productForm').reset(); document.getElementById('pId').value = p.id || ''; document.getElementById('modalTitle').textContent = id ? 'Product details & upgrade' : 'Add new product'; document.getElementById('modalSubtitle').textContent = id ? 'Edit product information, pricing and stock' : 'Add all important product information to your catalogue'; document.getElementById('deleteProductBtn').classList.toggle('hidden', !id); for (let [field, key] of Object.entries({ pName: 'name', pBarcode: 'barcode', pCategory: 'cat', pUnit: 'unit', pQty: 'qty', pMin: 'min', pCost: 'cost', pPrice: 'price', pSupplier: 'supplier', pExpiry: 'expiry', pImage: 'image', pNotes: 'notes' })) { document.getElementById(field).value = p[key] ?? (field === 'pCategory' ? 'snacks' : field === 'pUnit' ? 'pcs' : '') } showDialog('productModal') }
+    function closeModal() { hideDialog('productModal') }
     document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = closeModal;
     document.getElementById('productModal').addEventListener('click', e => { if (e.target.id === 'productModal') closeModal() });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeScanner(); closeStockAction() } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.modal-bg.open .close')?.click() });
     document.getElementById('pImageFile').addEventListener('change', e => { let f = e.target.files[0]; if (!f) return; if (f.size > 2 * 1024 * 1024) { toast('Please choose an image smaller than 2 MB.'); e.target.value = ''; return } let r = new FileReader(); r.onload = () => document.getElementById('pImage').value = r.result; r.readAsDataURL(f) });
     document.getElementById('productForm').addEventListener('submit', e => { e.preventDefault(); let id = Number(document.getElementById('pId').value); let old = inventory.find(x => x.id === id); let qty = Number(val('pQty')), min = Number(val('pMin')), cost = val('pCost') === '' ? 0 : Number(val('pCost')), price = val('pPrice') === '' ? 0 : Number(val('pPrice')); if ([qty, min, cost, price].some(x => !Number.isFinite(x) || x < 0)) { toast('Enter valid non-negative stock and price values.'); return } let p = { id: id || Date.now(), name: val('pName').trim(), barcode: val('pBarcode').trim(), cat: val('pCategory'), unit: val('pUnit'), qty, min, cost, price, supplier: val('pSupplier').trim(), expiry: val('pExpiry'), image: val('pImage').trim(), notes: val('pNotes').trim(), updatedAt: new Date().toISOString() }; if (old) Object.assign(old, p); else inventory.unshift(p); save(); closeModal(); render(); toast(old ? 'Product updated successfully' : 'Product added successfully') });
     function val(id) { return document.getElementById(id).value }
@@ -1900,8 +1976,8 @@
     function adjust(id, delta) { let p = inventory.find(x => x.id === id); if (!p) return; let step = ({ kg: .5, g: 50, L: .5, mL: 100 })[p.unit] || 1; openStockAction(p, delta > 0 ? 'purchase' : 'sale', step) }
     function normalizeBarcode(code) { return String(code || '').replace(/\s+/g, '').trim() }
     function findByBarcode(code) { let normalized = normalizeBarcode(code); return inventory.find(p => normalizeBarcode(p.barcode) === normalized) }
-    function openScanner() { document.getElementById('scannerModal').classList.add('open'); document.getElementById('manualBarcode').value = ''; renderMovements(); setTimeout(() => document.getElementById('manualBarcode').focus(), 100) }
-    function closeScanner() { stopScanner(); document.getElementById('scannerModal').classList.remove('open') }
+    function openScanner() { showDialog('scannerModal'); document.getElementById('manualBarcode').value = ''; renderMovements(); if (window.matchMedia('(pointer: fine)').matches) document.getElementById('manualBarcode').focus() }
+    function closeScanner() { stopScanner(); hideDialog('scannerModal') }
     document.getElementById('closeScanner').onclick = closeScanner;
     document.getElementById('scannerModal').addEventListener('click', e => { if (e.target.id === 'scannerModal') closeScanner() });
     function renderMovements() { let box = document.getElementById('movementHistory'); if (!movements.length) { box.textContent = 'No movements recorded yet.'; return } box.innerHTML = movements.slice(0, 6).map(m => `<div class="movement-row"><div><b>${esc(m.name)}</b><small>${m.type === 'purchase' ? 'Purchase' : 'Sale'} · ${new Date(m.at).toLocaleString()}${m.note ? ' · ' + esc(m.note) : ''}</small></div><b class="${m.type === 'purchase' ? 'movement-in' : 'movement-out'}">${m.type === 'purchase' ? '+' : '−'}${m.qty} ${esc(m.unit)}</b></div>`).join('') }
@@ -1911,6 +1987,19 @@
     document.getElementById('addUnknownProduct').onclick = () => { let code = normalizeBarcode(document.getElementById('manualBarcode').value); closeScanner(); openModal(); if (code) document.getElementById('pBarcode').value = code };
     const scannerFormats = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'qr_code'];
     let scannerDecoderOverrides;
+    let decoderScripts;
+    function loadDecoderScript(src) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          reject(new Error('Could not load ' + src));
+        };
+        document.head.append(script);
+      });
+    }
 
     async function createScannerDecoder() {
       const NativeDetector = window.BarcodeDetector;
@@ -1923,6 +2012,14 @@
           // Some browsers expose the API without a usable native decoder.
         }
       }
+      decoderScripts ??= Promise.all([
+        window.smartStockDecoderBytes || loadDecoderScript('./vendor/zxing-reader-bytes.js'),
+        window.BarcodeDetectionAPI || loadDecoderScript('./vendor/barcode-detector-3.2.6.js')
+      ]).catch(error => {
+        decoderScripts = null;
+        throw error;
+      });
+      await decoderScripts;
       const fallback = window.BarcodeDetectionAPI;
       if (!fallback) throw new Error('Barcode decoder script unavailable');
       scannerDecoderOverrides ??= { wasmBinary: window.smartStockDecoderBytes() };
@@ -1977,7 +2074,7 @@
         document.getElementById('scannerPlaceholder').style.display = 'none';
         document.querySelector('.scanner-overlay').classList.add('active');
         help.textContent = 'Point the camera at the product barcode. Hold steady until it is detected.';
-        document.getElementById('manualBarcode').focus();
+        if (window.matchMedia('(pointer: fine)').matches) document.getElementById('manualBarcode').focus();
         scanFrameLoop(session, decoder, video);
       } catch (error) {
         if (scannerSession !== session) return;
@@ -2031,22 +2128,41 @@
       document.getElementById('stopCamera').disabled = true;
     }
     document.getElementById('startCamera').onclick = startScanner; document.getElementById('stopCamera').onclick = stopScanner;
-    function openStockAction(product, type = 'sale', qty = 1) { activeStockProduct = product; document.getElementById('stockActionTitle').textContent = type === 'purchase' ? 'Record purchase' : 'Record sale'; document.getElementById('stockActionProduct').textContent = product.name + ' · ' + (product.barcode || 'No barcode'); document.getElementById('stockCurrent').textContent = 'Current stock: ' + product.qty + ' ' + product.unit; document.getElementById('stockActionType').value = type; document.getElementById('stockActionQty').value = qty; document.getElementById('stockActionNote').value = ''; document.getElementById('stockActionModal').classList.add('open'); updateStockPreview() }
-    function closeStockAction() { document.getElementById('stockActionModal').classList.remove('open'); activeStockProduct = null }
+    function openStockAction(product, type = 'sale', qty = 1) { activeStockProduct = product; document.getElementById('stockActionTitle').textContent = type === 'purchase' ? 'Record purchase' : 'Record sale'; document.getElementById('stockActionProduct').textContent = product.name + ' · ' + (product.barcode || 'No barcode'); document.getElementById('stockCurrent').textContent = 'Current stock: ' + product.qty + ' ' + product.unit; document.getElementById('stockActionType').value = type; document.getElementById('stockActionQty').value = qty; document.getElementById('stockActionNote').value = ''; showDialog('stockActionModal'); updateStockPreview() }
+    function closeStockAction() { hideDialog('stockActionModal'); activeStockProduct = null }
     document.getElementById('closeStockAction').onclick = document.getElementById('cancelStockAction').onclick = closeStockAction;
     document.getElementById('stockActionModal').addEventListener('click', e => { if (e.target.id === 'stockActionModal') closeStockAction() });
     function updateStockPreview() { let p = activeStockProduct; if (!p) return; let qty = Number(val('stockActionQty')) || 0, type = val('stockActionType'), next = Number(p.qty) + (type === 'purchase' ? qty : -qty); document.getElementById('stockActionTitle').textContent = type === 'purchase' ? 'Record purchase' : 'Record sale'; document.getElementById('stockActionPreview').textContent = 'New stock after this movement: ' + Math.max(0, next) + ' ' + p.unit + (type === 'sale' && next < 0 ? ' — Not enough stock!' : '') }
     document.getElementById('stockActionType').onchange = updateStockPreview; document.getElementById('stockActionQty').oninput = updateStockPreview;
     document.getElementById('stockActionForm').addEventListener('submit', e => { e.preventDefault(); let p = activeStockProduct; if (!p) return; let qty = Number(val('stockActionQty')), type = val('stockActionType'); if (!Number.isFinite(qty) || qty <= 0) { toast('Enter a quantity greater than zero.'); return } if (type === 'sale' && qty > Number(p.qty)) { toast('Sale quantity exceeds available stock. Current stock: ' + p.qty + ' ' + p.unit); return } let before = Number(p.qty); p.qty = Math.round((before + (type === 'purchase' ? qty : -qty)) * 10000) / 10000; p.updatedAt = new Date().toISOString(); movements.unshift({ id: Date.now(), productId: p.id, name: p.name, barcode: p.barcode || '', type, qty, unit: p.unit, before, after: p.qty, unitPrice: type === 'purchase' ? Number(p.cost || 0) : Number(p.price || 0), note: val('stockActionNote').trim(), at: new Date().toISOString() }); movements = movements.slice(0, 500); save(); saveMovements(); closeStockAction(); render(); toast((type === 'purchase' ? 'Purchase recorded. Stock increased to ' : 'Sale recorded. Stock reduced to ') + p.qty + ' ' + p.unit) })
-    function productRows(items) { if (!items.length) return '<div class="empty">No products found. Add a product to get started.</div>'; return `<table class="table"><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>STOCK</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>${items.map(p => `<tr><td><div class="table-product"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">` : (categories[p.cat] || categories.other).emoji}</div><div><strong onclick="openProduct(${p.id})">${esc(p.name)}</strong><small>${esc(p.barcode || 'No barcode')}</small></div></div></td><td>${(categories[p.cat] || categories.other).label}</td><td><b>${p.qty} ${esc(p.unit)}</b><small style="display:block;color:#94a3b8">Min ${p.min}</small></td><td>${money(p.price)}</td><td>${badge(p)}</td><td><button class="small-btn" onclick="adjust(${p.id},-1)">−</button> <button class="small-btn" onclick="adjust(${p.id},1)">＋</button> <button class="small-btn" onclick="openProduct(${p.id})">Edit</button></td></tr>`).join('')}</tbody></table>` }
+    function productRows(items) { if (!items.length) return '<div class="empty">No products found. Add a product to get started.</div>'; return `<table class="table"><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>STOCK</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>${items.map(p => `<tr><td><div class="table-product"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">` : (categories[p.cat] || categories.other).emoji}</div><div><strong onclick="openProduct(${p.id})">${esc(p.name)}</strong><small>${esc(p.barcode || 'No barcode')}</small></div></div></td><td data-label="Category">${(categories[p.cat] || categories.other).label}</td><td data-label="Stock"><b>${p.qty} ${esc(p.unit)}</b><small style="display:block;color:#94a3b8">Min ${p.min}</small></td><td data-label="Price">${money(p.price)}</td><td data-label="Status">${badge(p)}</td><td><button class="small-btn" aria-label="Record sale" onclick="adjust(${p.id},-1)">−</button> <button class="small-btn" aria-label="Record purchase" onclick="adjust(${p.id},1)">＋</button> <button class="small-btn" aria-label="Edit product" onclick="openProduct(${p.id})">Edit</button></td></tr>`).join('')}</tbody></table>` }
+    const categoryFilters = document.getElementById('categoryFilters');
+    const categoryOptions = [['all', 'All products'], ...Object.entries(categories).map(([key, item]) => [key, item.emoji + ' ' + item.label])];
+    for (const [key, label] of categoryOptions) {
+      const button = document.createElement('button');
+      button.className = 'chip';
+      button.dataset.cat = key;
+      button.textContent = label;
+      button.onclick = () => { filter = key; render() };
+      categoryFilters.append(button);
+    }
     function render() {
       let critical = inventory.filter(p => status(p) === 'critical'), low = inventory.filter(p => status(p) !== 'good'); document.getElementById('statTotal').textContent = inventory.length; document.getElementById('statLow').textContent = low.length; document.getElementById('statCritical').textContent = critical.length; document.getElementById('criticalNav').textContent = critical.length;
-      document.getElementById('attentionPreview').innerHTML = critical.length ? critical.slice(0, 5).map(p => `<div class="attention-item"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover">` : (categories[p.cat] || categories.other).emoji}</div><div class="attention-info"><strong>${esc(p.name)}</strong><small>${p.qty} ${esc(p.unit)} left · minimum ${p.min}</small></div>${badge(p)}<button class="small-btn" onclick="openProduct(${p.id})">↗</button></div>`).join('') : '<div class="empty">🎉 No critical stock items. Great work!</div>';
+      document.getElementById('attentionPreview').innerHTML = critical.length ? critical.slice(0, 5).map(p => `<div class="attention-item"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover">` : (categories[p.cat] || categories.other).emoji}</div><div class="attention-info"><strong>${esc(p.name)}</strong><small>${p.qty} ${esc(p.unit)} left · minimum ${p.min}</small></div>${badge(p)}<button class="small-btn" aria-label="Edit product" onclick="openProduct(${p.id})">↗</button></div>`).join('') : '<div class="empty">🎉 No critical stock items. Great work!</div>';
       document.getElementById('recentTable').innerHTML = productRows([...inventory].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0, 5));
-      let cats = document.getElementById('categoryFilters'); cats.innerHTML = `<button class="chip ${filter === 'all' ? 'active' : ''}" data-cat="all">All products</button>` + Object.entries(categories).map(([k, v]) => `<button class="chip ${filter === k ? 'active' : ''}" data-cat="${k}">${v.emoji} ${v.label}</button>`).join(''); cats.querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.cat; render() });
+      for (const button of categoryFilters.children) {
+        const selected = button.dataset.cat === filter;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      }
       let items = inventory.filter(p => (filter === 'all' || p.cat === filter) && (!search || p.name.toLowerCase().includes(search) || String(p.barcode || '').toLowerCase().includes(search))).sort((a, b) => { let s = val('sortSelect') || 'name'; return s === 'qtyAsc' ? a.qty - b.qty : s === 'qtyDesc' ? b.qty - a.qty : s === 'priceDesc' ? b.price - a.price : a.name.localeCompare(b.name) });
-      document.getElementById('productGrid').innerHTML = items.length ? items.map(p => `<article class="product-card"><div class="product-image">${hasLocalImage(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="emoji" style="display:none">${(categories[p.cat] || categories.other).emoji}</span>` : `<span class="emoji">${(categories[p.cat] || categories.other).emoji}</span>`}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:7px"><span class="eyebrow">${(categories[p.cat] || categories.other).label}</span>${badge(p)}</div><h3 onclick="openProduct(${p.id})">${esc(p.name)}</h3><div class="product-meta"><span>${p.qty} ${esc(p.unit)} available</span><span>Min: ${p.min}</span></div><div class="product-bottom"><div><div class="price">${money(p.price)}</div><div class="product-meta">Purchase ${money(p.cost)}</div></div><div class="card-actions"><button class="small-btn" onclick="adjust(${p.id},-1)">−</button><button class="small-btn" onclick="adjust(${p.id},1)">＋</button><button class="small-btn" onclick="openProduct(${p.id})">✎</button></div></div></article>`).join('') : '<div class="empty" style="grid-column:1/-1">No products match your search.</div>';
-      document.getElementById('productTable').innerHTML = productRows(items); document.getElementById('productGrid').classList.toggle('hidden', view !== 'grid'); document.getElementById('productTable').classList.toggle('hidden', view !== 'table'); document.getElementById('gridView').classList.toggle('active', view === 'grid'); document.getElementById('tableView').classList.toggle('active', view === 'table');
+      document.getElementById('productGrid').innerHTML = items.length ? items.map(p => `<article class="product-card"><div class="product-image">${hasLocalImage(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="emoji" style="display:none">${(categories[p.cat] || categories.other).emoji}</span>` : `<span class="emoji">${(categories[p.cat] || categories.other).emoji}</span>`}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:7px"><span class="eyebrow">${(categories[p.cat] || categories.other).label}</span>${badge(p)}</div><h3 onclick="openProduct(${p.id})">${esc(p.name)}</h3><div class="product-meta"><span>${p.qty} ${esc(p.unit)} available</span><span>Min: ${p.min}</span></div><div class="product-bottom"><div><div class="price">${money(p.price)}</div><div class="product-meta">Purchase ${money(p.cost)}</div></div><div class="card-actions"><button class="small-btn" aria-label="Record sale" onclick="adjust(${p.id},-1)">−</button><button class="small-btn" aria-label="Record purchase" onclick="adjust(${p.id},1)">＋</button><button class="small-btn" aria-label="Edit product" onclick="openProduct(${p.id})">✎</button></div></div></article>`).join('') : '<div class="empty" style="grid-column:1/-1">No products match your search.</div>';
+      document.getElementById('productTable').innerHTML = productRows(items); document.getElementById('productGrid').classList.toggle('hidden', view !== 'grid'); document.getElementById('productTable').classList.toggle('hidden', view !== 'table');
+      for (const mode of ['grid', 'table']) {
+        const button = document.getElementById(mode + 'View');
+        button.classList.toggle('active', view === mode);
+        button.setAttribute('aria-pressed', String(view === mode));
+      }
       document.getElementById('criticalCaption').textContent = critical.length + ' critical products'; document.getElementById('criticalTable').innerHTML = productRows(critical); document.getElementById('lowTable').innerHTML = productRows(low);
     }
     document.getElementById('sortSelect').onchange = render; document.getElementById('notifyBtn').onclick = () => { navigate('critical'); toast(inventory.filter(p => status(p) === 'critical').length ? inventory.filter(p => status(p) === 'critical').length + ' critical products need attention' : 'No critical stock alerts') }
