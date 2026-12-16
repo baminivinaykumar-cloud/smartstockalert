@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172554">
+  <meta name="theme-color" content="#131314">
   <meta name="description" content="SmartStock Pro — intelligent inventory management">
   <script>
     if (location.protocol === 'file:') {
@@ -88,7 +88,7 @@
     .sidebar-control .icon-btn {
       color: #002aff;
       background: #ffffff1a;
-      border-color: #ffffff55
+      border: 0
     }
 
     .sidebar-control .icon-btn:hover {
@@ -1282,29 +1282,265 @@
         grid-template-columns: repeat(2, minmax(0, 1fr))
       }
     }
+
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #131314;
+      --surface: #1e1f20;
+      --text: #e3e3e3;
+      --muted: #a1a1aa;
+      --line: #3c4043;
+      --shadow: 0 8px 26px #0005
+    }
+
+    body[data-theme="dark"] .sidebar {
+      background: #1e1f20;
+      color: #e3e3e3;
+      border-right: 1px solid #3c4043
+    }
+
+    body[data-theme="dark"] .sidebar-control .icon-btn {
+      color: #e3e3e3;
+      background: #282a2c
+    }
+
+    body[data-theme="dark"] .sidebar-control .icon-btn:hover {
+      background: #3c4043
+    }
+
+    body:not([data-theme="dark"]) .sidebar-control .icon-btn {
+      color: #fff;
+      background: #172554
+    }
+
+    body:not([data-theme="dark"]) .sidebar-control .icon-btn:hover {
+      background: #1e3a8a
+    }
+
+    body[data-theme="dark"] .brand small,
+    body[data-theme="dark"] .nav-label,
+    body[data-theme="dark"] .nav button {
+      color: #c4c7c5
+    }
+
+    body[data-theme="dark"] .nav button:hover,
+    body[data-theme="dark"] .nav button.active {
+      background: #303134;
+      color: #f1f3f4
+    }
+
+    body[data-theme="dark"] .nav button.active {
+      box-shadow: inset 3px 0 #8ab4f8
+    }
+
+    body[data-theme="dark"] .online-pill {
+      border-color: #3c4043;
+      background: #282a2c;
+      color: #c4c7c5
+    }
+
+    body[data-theme="dark"] .topbar {
+      background: #1e1f20ed
+    }
+
+    body[data-theme="dark"] .global-search input,
+    body[data-theme="dark"] .icon-btn,
+    body[data-theme="dark"] .secondary,
+    body[data-theme="dark"] .panel,
+    body[data-theme="dark"] .stat,
+    body[data-theme="dark"] .product-card,
+    body[data-theme="dark"] .small-btn,
+    body[data-theme="dark"] .toolbar select,
+    body[data-theme="dark"] .toolbar input,
+    body[data-theme="dark"] .modal,
+    body[data-theme="dark"] .field input,
+    body[data-theme="dark"] .field select,
+    body[data-theme="dark"] .field textarea,
+    body[data-theme="dark"] .scan-entry input {
+      background: #1e1f20;
+      color: var(--text);
+      border-color: var(--line)
+    }
+
+    body[data-theme="dark"] .global-search input,
+    body[data-theme="dark"] .toolbar select,
+    body[data-theme="dark"] .toolbar input,
+    body[data-theme="dark"] .field input,
+    body[data-theme="dark"] .field select,
+    body[data-theme="dark"] .field textarea,
+    body[data-theme="dark"] .scan-entry input {
+      background: #282a2c
+    }
+
+    body[data-theme="dark"] .secondary,
+    body[data-theme="dark"] .icon-btn,
+    body[data-theme="dark"] .small-btn {
+      color: #e3e3e3
+    }
+
+    body[data-theme="dark"] .danger {
+      background: #5f3333;
+      color: #f2b8b5
+    }
+
+    body[data-theme="dark"] .global-search input::placeholder,
+    body[data-theme="dark"] .field input::placeholder,
+    body[data-theme="dark"] .field textarea::placeholder,
+    body[data-theme="dark"] .scan-entry input::placeholder {
+      color: #9aa0a6
+    }
+
+    body[data-theme="dark"] .field label,
+    body[data-theme="dark"] .bar-value {
+      color: #c4c7c5
+    }
+
+    body[data-theme="dark"] .stat-icon,
+    body[data-theme="dark"] .mini-thumb,
+    body[data-theme="dark"] .product-image {
+      background: #282a2c
+    }
+
+    body[data-theme="dark"] .stat.critical .stat-icon,
+    body[data-theme="dark"] .stat.low .stat-icon {
+      background: #282a2c
+    }
+
+    body[data-theme="dark"] .attention-item {
+      background: #2a1c1c;
+      border-color: #5f3333
+    }
+
+    body[data-theme="dark"] .chip {
+      background: #282a2c;
+      color: #c4c7c5
+    }
+
+    body[data-theme="dark"] .chip.active {
+      background: #26364a;
+      color: #a8c7fa;
+      border-color: #3d5a7c
+    }
+
+    body[data-theme="dark"] .view-switch {
+      background: #282a2c
+    }
+
+    body[data-theme="dark"] .view-switch button.active,
+    body[data-theme="dark"] .close {
+      background: #3c4043;
+      color: #e3e3e3
+    }
+
+    body[data-theme="dark"] .table td {
+      border-bottom-color: #303134
+    }
+
+    body[data-theme="dark"] .table tr:hover td {
+      background: #282a2c
+    }
+
+    body[data-theme="dark"] .modal-foot {
+      background: #1e1f20
+    }
+
+    body[data-theme="dark"] .stock-current,
+    body[data-theme="dark"] .notice {
+      background: #26364a;
+      color: #a8c7fa
+    }
+
+    body[data-theme="dark"] .tag-critical {
+      background: #5f3333 !important;
+      color: #f2b8b5 !important
+    }
+
+    body[data-theme="dark"] .tag-good,
+    body[data-theme="dark"] .stock-tag[style*="dcfce7"] {
+      background: #234a36 !important;
+      color: #81c995 !important
+    }
+
+    body[data-theme="dark"] .tag-low {
+      background: #57451c;
+      color: #fdd663
+    }
+
+    body[data-theme="dark"] .movement-row {
+      border-bottom-color: #303134
+    }
+
+    body[data-theme="dark"] .field input:focus,
+    body[data-theme="dark"] .field textarea:focus,
+    body[data-theme="dark"] .field select:focus {
+      border-color: #8ab4f8;
+      box-shadow: 0 0 0 3px #8ab4f833
+    }
+
+    @media(min-width:761px) {
+      .app.sidebar-collapsed .sidebar {
+        width: 72px;
+        padding: 18px 8px
+      }
+
+      .app.sidebar-collapsed .sidebar-control {
+        justify-content: center
+      }
+
+      .app.sidebar-collapsed .brand {
+        justify-content: center;
+        padding: 0 0 24px
+      }
+
+      .app.sidebar-collapsed .brand>div:last-child,
+      .app.sidebar-collapsed .nav-label,
+      .app.sidebar-collapsed .nav button>span:not(.ico),
+      .app.sidebar-collapsed .online-pill {
+        display: none
+      }
+
+      .app.sidebar-collapsed .nav button {
+        justify-content: center;
+        padding: 13px 0;
+        font-size: 0
+      }
+
+      .app.sidebar-collapsed .nav button .ico {
+        width: auto;
+        font-size: 19px
+      }
+
+      .app.sidebar-collapsed .nav button #criticalNav {
+        display: none
+      }
+
+      .app.sidebar-collapsed .main {
+        margin-left: 72px
+      }
+    }
   </style>
 </head>
 
-<body>
+<body data-theme="dark">
   <div class="app">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-control"><button class="icon-btn sidebar-menu-toggle" id="sidebarMenuBtn" type="button" aria-label="Hide sidebar" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect><path d="M9 5v14M13 9h4M13 12.5h4"></path></svg></button></div>
+      <div class="sidebar-control"><button class="icon-btn sidebar-menu-toggle" id="sidebarMenuBtn" type="button" aria-label="Hide sidebar" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></div>
       <div class="brand">
         <div class="brand-mark">📦</div>
         <div><strong>SmartStock Pro</strong><small>INVENTORY INTELLIGENCE</small></div>
       </div>
       <div class="nav-label">WORKSPACE</div>
       <nav class="nav">
-        <button class="active" data-page="dashboard"><span class="ico">▦</span>Overview</button>
-        <button data-page="products"><span class="ico">▣</span>All products</button>
-        <button data-page="critical"><span class="ico">🚨</span>Critical stock <span id="criticalNav"
+        <button class="active" data-page="dashboard" title="Overview" aria-label="Overview"><span class="ico">▦</span><span>Overview</span></button>
+        <button data-page="products" title="All products" aria-label="All products"><span class="ico">▣</span><span>All products</span></button>
+        <button data-page="critical" title="Critical stock" aria-label="Critical stock"><span class="ico">🚨</span><span>Critical stock</span> <span id="criticalNav"
             style="margin-left:auto;background:#ef4444;color:white;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
-        <button data-page="low"><span class="ico">⚠</span>Low stock</button>
+        <button data-page="low" title="Low stock" aria-label="Low stock"><span class="ico">⚠</span><span>Low stock</span></button>
       </nav>
       <div class="nav-label">MANAGE</div>
       <nav class="nav">
-        <button id="addNav"><span class="ico">＋</span>Add product</button>
-        <button data-page="settings"><span class="ico">⚙</span>Settings & data</button>
+        <button id="addNav" title="Add product" aria-label="Add product"><span class="ico">＋</span><span>Add product</span></button>
+        <button data-page="settings" title="Settings & data" aria-label="Settings & data"><span class="ico">⚙</span><span>Settings & data</span></button>
       </nav>
       <div class="side-bottom">
         <div class="online-pill"><span class="online-dot"></span><b>Offline inventory</b><br>Camera / USB barcode
@@ -1313,7 +1549,7 @@
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="top-left"><button class="icon-btn sidebar-toggle" id="menuBtn" type="button" aria-label="Hide sidebar" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect><path d="M9 5v14M13 9h4M13 12.5h4"></path></svg></button>
+        <div class="top-left"><button class="icon-btn sidebar-toggle" id="menuBtn" type="button" aria-label="Show sidebar" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
           <div>
             <div class="eyebrow">SMART INVENTORY PLATFORM</div>
             <div class="page-title" id="pageTitle">Overview</div>
@@ -1323,7 +1559,7 @@
             autocomplete="off"></div>
         <div class="top-actions"><button id="installApp" type="button">＋ Install app</button><button class="icon-btn"
             id="notifyBtn" title="Stock alerts">♧</button><button class="icon-btn" id="themeBtn"
-            title="Toggle theme">◐</button>
+          title="Switch to light theme" aria-label="Switch to light theme">☀</button>
           <div class="avatar">SS</div>
         </div>
       </header>
@@ -1621,14 +1857,31 @@
       return typeof product.image === 'string' && /^data:image\/[a-z0-9.+-]+;base64,/i.test(product.image);
     }
     function img(p) { return hasLocalImage(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">` : `<span class="emoji">${(categories[p.cat] || categories.other).emoji}</span>` }
-    function badge(p) { let st = status(p); return `<span class="stock-tag ${st === 'critical' ? 'tag-critical' : st === 'low' ? 'tag-low' : ''}" style="${st === 'good' ? 'background:#dcfce7;color:#166534' : ''}">${st === 'critical' ? 'CRITICAL' : st === 'low' ? 'LOW STOCK' : 'IN STOCK'}</span>` }
+    function badge(p) { let st = status(p); return `<span class="stock-tag ${st === 'critical' ? 'tag-critical' : st === 'low' ? 'tag-low' : 'tag-good'}">${st === 'critical' ? 'CRITICAL' : st === 'low' ? 'LOW STOCK' : 'IN STOCK'}</span>` }
     const app = document.querySelector('.app'), sidebar = document.getElementById('sidebar'), menuBtn = document.getElementById('menuBtn'), sidebarMenuBtn = document.getElementById('sidebarMenuBtn');
-    function syncSidebarToggle() { let expanded = window.matchMedia('(max-width: 760px)').matches ? sidebar.classList.contains('open') : !app.classList.contains('sidebar-collapsed'); menuBtn.hidden = expanded; sidebarMenuBtn.hidden = !expanded; [menuBtn, sidebarMenuBtn].forEach(button => { button.setAttribute('aria-expanded', String(expanded)); button.setAttribute('aria-label', expanded ? 'Hide sidebar' : 'Show sidebar') }) }
+    function syncSidebarToggle() {
+      let mobile = window.matchMedia('(max-width: 760px)').matches;
+      let expanded = mobile ? sidebar.classList.contains('open') : !app.classList.contains('sidebar-collapsed');
+      menuBtn.hidden = mobile ? expanded : true;
+      sidebarMenuBtn.hidden = mobile ? !expanded : false;
+      [menuBtn, sidebarMenuBtn].forEach(button => {
+        button.setAttribute('aria-expanded', String(expanded));
+        button.setAttribute('aria-label', expanded ? 'Hide sidebar' : 'Show sidebar')
+      })
+    }
     function navigate(next) { page = next; document.querySelectorAll('.section').forEach(x => x.classList.remove('active')); document.getElementById('page-' + next).classList.add('active'); document.querySelectorAll('.nav [data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === next)); document.getElementById('pageTitle').textContent = ({ dashboard: 'Overview', products: 'All products', critical: 'Critical stock', low: 'Low stock', settings: 'Settings & data' })[next]; sidebar.classList.remove('open'); syncSidebarToggle(); render() }
     document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.goto)));
     function toggleSidebar() { if (window.matchMedia('(max-width: 760px)').matches) sidebar.classList.toggle('open'); else app.classList.toggle('sidebar-collapsed'); syncSidebarToggle() }
     menuBtn.onclick = sidebarMenuBtn.onclick = toggleSidebar;
+    sidebar.addEventListener('click', event => {
+      if (window.matchMedia('(min-width: 761px)').matches && app.classList.contains('sidebar-collapsed') && event.target !== sidebarMenuBtn && !sidebarMenuBtn.contains(event.target)) {
+        app.classList.remove('sidebar-collapsed');
+        syncSidebarToggle();
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
     window.addEventListener('resize', syncSidebarToggle);
     syncSidebarToggle();
     document.getElementById('globalSearch').addEventListener('input', e => { search = e.target.value.toLowerCase(); navigate('products'); document.getElementById('globalSearch').focus() });
@@ -1805,7 +2058,30 @@
     ['exportBtn', 'settingsExport'].forEach(id => document.getElementById(id).onclick = () => exportJSON()); document.getElementById('csvBtn').onclick = () => exportCSV(); document.getElementById('criticalExport').onclick = () => exportCSV(inventory.filter(p => status(p) === 'critical'));
     document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click(); document.getElementById('importFile').onchange = async e => { let f = e.target.files[0]; if (!f) return; try { let arr = JSON.parse(await f.text()); if (!Array.isArray(arr)) throw Error(); if (confirm('Replace current inventory with ' + arr.length + ' imported products?')) { inventory = arr; save(); render(); toast('Backup imported successfully') } } catch (err) { toast('Invalid backup file.') } e.target.value = '' };
     document.getElementById('clearBtn').onclick = () => { if (confirm('This will permanently remove all inventory saved in this browser. Continue?')) { inventory = []; save(); render(); toast('Inventory cleared') } };
-    document.getElementById('themeBtn').onclick = () => { let dark = document.body.dataset.theme !== 'dark'; document.body.dataset.theme = dark ? 'dark' : ''; if (dark) { document.documentElement.style.setProperty('--bg', '#0f172a'); document.documentElement.style.setProperty('--surface', '#172033'); document.documentElement.style.setProperty('--text', '#e5e7eb'); document.documentElement.style.setProperty('--line', '#334155'); document.querySelectorAll('.panel,.stat,.product-card,.topbar,.product-modal').forEach(x => x.style.background = '#172033') } else location.reload() };
+    const themeButton = document.getElementById('themeBtn');
+    function applyTheme(theme) {
+      document.body.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#131314' : '#f4f7fb';
+      themeButton.textContent = theme === 'dark' ? '☀' : '☾';
+      themeButton.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      themeButton.setAttribute('aria-label', themeButton.title);
+    }
+    try {
+      const savedTheme = localStorage.getItem('smartstock_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+    } catch (error) {
+      console.warn('Theme preference could not be loaded:', error);
+    }
+    themeButton.onclick = () => {
+      const theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try {
+        localStorage.setItem('smartstock_theme', theme);
+      } catch (error) {
+        toast('Theme changed, but your preference could not be saved.');
+        console.warn('Theme preference could not be saved:', error);
+      }
+    };
     render();
     // Install prompt: supported by Chromium browsers on Android and desktop.
     let deferredInstallPrompt = null;
