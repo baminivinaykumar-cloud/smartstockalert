@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="SmartStock Pro — intelligent inventory management">
+  <script>
+    if (location.protocol === 'file:') {
+      const policy = document.createElement('meta');
+      policy.httpEquiv = 'Content-Security-Policy';
+      policy.content = "default-src 'none'; script-src file: 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src file: data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'";
+      document.head.append(policy);
+    } else {
+      const manifest = document.createElement('link');
+      manifest.rel = 'manifest';
+      manifest.href = './manifest.webmanifest';
+      document.head.append(manifest);
+    }
+  </script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>SmartStock Pro | Inventory Management</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #2563eb;
+      --blue2: #1d4ed8;
+      --bg: #f4f7fb;
+      --surface: #fff;
+      --text: #172033;
+      --muted: #64748b;
+      --line: #e5eaf2;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --shadow: 0 10px 35px rgba(15, 23, 42, .07);
+      --radius: 18px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .app {
+      min-height: 100vh
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 252px;
+      background: linear-gradient(180deg, #172554, #1e3a8a);
+      color: #fff;
+      padding: 25px 17px;
+      display: flex;
+      flex-direction: column;
+      z-index: 20
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px 30px
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #60a5fa, #22d3ee);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 8px 20px #0c4a6e88
+    }
+
+    .brand strong {
+      font-size: 18px;
+      letter-spacing: .2px
+    }
+
+    .brand small {
+      display: block;
+      color: #bfdbfe;
+      font-size: 11px;
+      margin-top: 2px
+    }
+
+    .nav-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #93c5fd;
+      font-weight: 800;
+      padding: 14px 12px 8px
+    }
+
+    .nav {
+      display: grid;
+      gap: 5px
+    }
+
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: #dbeafe;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 650;
+      font-size: 13px
+    }
+
+    .nav button .ico {
+      width: 20px;
+      text-align: center;
+      font-size: 16px
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: #ffffff20;
+      color: white
+    }
+
+    .nav button.active {
+      box-shadow: inset 3px 0 #67e8f9
+    }
+
+    .side-bottom {
+      margin-top: auto
+    }
+
+    .online-pill {
+      margin: 15px 5px 0;
+      padding: 12px;
+      border: 1px solid #ffffff25;
+      background: #ffffff12;
+      border-radius: 13px;
+      font-size: 11px;
+      color: #dbeafe;
+      line-height: 1.6
+    }
+
+    .online-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      margin-right: 6px
+    }
+
+    .main {
+      margin-left: 252px;
+      min-height: 100vh
+    }
+
+    .topbar {
+      height: 78px;
+      background: #ffffffeb;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 34px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      backdrop-filter: blur(14px);
+      gap: 18px
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-weight: 800
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px
+    }
+
+    .global-search {
+      width: min(390px, 36vw);
+      position: relative
+    }
+
+    .global-search input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px 12px 40px;
+      outline: none
+    }
+
+    .global-search:before {
+      content: "⌕";
+      position: absolute;
+      left: 14px;
+      top: 6px;
+      font-size: 25px;
+      color: #94a3b8
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    #installApp {
+      display: none;
+      border: 0;
+      background: #2563eb;
+      color: #fff;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    #installApp.show {
+      display: inline-flex
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      color: #475569;
+      font-size: 17px
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #1d4ed8
+    }
+
+    .content {
+      max-width: 1500px;
+      margin: auto;
+      padding: 28px 34px 50px
+    }
+
+    .welcome {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 23px
+    }
+
+    .welcome h1 {
+      font-size: 26px;
+      letter-spacing: -.7px;
+      margin: 4px 0 6px
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0
+    }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 11px 15px;
+      font-weight: 750;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px
+    }
+
+    .primary {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 6px 14px #2563eb30
+    }
+
+    .primary:hover {
+      background: var(--blue2)
+    }
+
+    .secondary {
+      background: white;
+      border: 1px solid var(--line);
+      color: #334155
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: #b91c1c
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 20px
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 19px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      background: #eff6ff
+    }
+
+    .stat-num {
+      font-size: 29px;
+      font-weight: 850;
+      letter-spacing: -1px;
+      margin: 13px 0 4px
+    }
+
+    .stat-foot {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .stat-foot strong {
+      color: var(--green)
+    }
+
+    .stat.critical .stat-icon {
+      background: #fef2f2
+    }
+
+    .stat.low .stat-icon {
+      background: #fffbeb
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, .85fr);
+      gap: 17px
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px
+    }
+
+    .panel-head h2 {
+      font-size: 15px;
+      margin: 0
+    }
+
+    .panel-head p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 4px 0 0
+    }
+
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      font-weight: 750;
+      font-size: 11px
+    }
+
+    .chart {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      padding: 12px 8px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px
+    }
+
+    .bar {
+      width: min(34px, 70%);
+      min-height: 3px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      position: relative
+    }
+
+    .bar-label {
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    .bar-value {
+      font-size: 10px;
+      color: #475569;
+      font-weight: 700
+    }
+
+    .attention-list {
+      display: grid;
+      gap: 10px
+    }
+
+    .attention-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: #fffafa;
+      border: 1px solid #fee2e2;
+      border-radius: 12px
+    }
+
+    .mini-thumb {
+      width: 39px;
+      height: 39px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      object-fit: cover;
+      display: grid;
+      place-items: center;
+      flex: none;
+      font-size: 19px
+    }
+
+    .attention-info {
+      min-width: 0;
+      flex: 1
+    }
+
+    .attention-info strong {
+      font-size: 12px;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .attention-info small {
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    .stock-tag {
+      font-size: 9px;
+      font-weight: 850;
+      padding: 5px 7px;
+      border-radius: 20px;
+      white-space: nowrap
+    }
+
+    .tag-critical {
+      color: #b91c1c;
+      background: #fee2e2
+    }
+
+    .tag-low {
+      color: #a16207;
+      background: #fef3c7
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 14px
+    }
+
+    .filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: white;
+      color: #64748b;
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 750
+    }
+
+    .chip.active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe
+    }
+
+    .toolbar-right {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .toolbar select,
+    .toolbar input {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: #475569
+    }
+
+    .view-switch {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 3px
+    }
+
+    .view-switch button {
+      border: 0;
+      background: transparent;
+      padding: 6px 9px;
+      border-radius: 7px
+    }
+
+    .view-switch button.active {
+      background: white;
+      box-shadow: 0 1px 4px #0001
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px
+    }
+
+    .product-card {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px;
+      background: white;
+      transition: .18s;
+      min-width: 0
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px #0f172a0c
+    }
+
+    .product-image {
+      height: 130px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f1f5f9, #eaf1ff);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 11px
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .product-image .emoji {
+      font-size: 42px
+    }
+
+    .product-card h3 {
+      font-size: 13px;
+      margin: 0 0 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer
+    }
+
+    .product-card h3:hover {
+      color: var(--blue)
+    }
+
+    .product-meta {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 8px
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 850
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 5px
+    }
+
+    .small-btn {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px
+    }
+
+    .small-btn:hover {
+      background: #eff6ff
+    }
+
+    .table-wrap {
+      overflow: auto
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px
+    }
+
+    .table th {
+      text-align: left;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: #94a3b8;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 11px
+    }
+
+    .table tr:hover td {
+      background: #fafcff
+    }
+
+    .table-product {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .table-product .mini-thumb {
+      width: 36px;
+      height: 36px
+    }
+
+    .table-product strong {
+      display: block;
+      font-size: 11px;
+      cursor: pointer
+    }
+
+    .table-product small {
+      color: var(--muted);
+      font-size: 9px
+    }
+
+    .empty {
+      text-align: center;
+      padding: 38px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .section {
+      display: none
+    }
+
+    .section.active {
+      display: block
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0f172a99;
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 18px
+    }
+
+    .modal-bg.open {
+      display: flex
+    }
+
+    .modal {
+      background: white;
+      width: min(760px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      border-radius: 20px;
+      box-shadow: 0 25px 80px #0004
+    }
+
+    .modal-head {
+      padding: 21px 23px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px
+    }
+
+    .modal-head h2 {
+      font-size: 18px;
+      margin: 0
+    }
+
+    .modal-head p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 5px 0 0
+    }
+
+    .close {
+      border: 0;
+      background: #f1f5f9;
+      border-radius: 9px;
+      padding: 7px 10px
+    }
+
+    .modal-body {
+      padding: 22px
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .field.wide {
+      grid-column: 1/-1
+    }
+
+    .field label {
+      font-size: 10px;
+      font-weight: 800;
+      color: #475569
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      border: 1px solid #dbe2ec;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 12px;
+      outline: none;
+      width: 100%;
+      background: white
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px #dbeafe
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+      background: #fbfdff
+    }
+
+    .modal-foot-right {
+      display: flex;
+      gap: 8px
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      background: #172554;
+      color: white;
+      padding: 13px 17px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px #0003;
+      font-size: 12px;
+      display: none;
+      max-width: min(400px, 90vw)
+    }
+
+    .toast.show {
+      display: block;
+      animation: pop .2s ease
+    }
+
+    @keyframes pop {
+      from {
+        transform: translateY(8px);
+        opacity: 0
+      }
+
+      to {
+        transform: none;
+        opacity: 1
+      }
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .mobile-menu {
+      display: none
+    }
+
+    .settings-card {
+      max-width: 760px
+    }
+
+    .settings-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center
+    }
+
+    .settings-row strong {
+      font-size: 12px
+    }
+
+    .settings-row p {
+      font-size: 10px;
+      color: var(--muted);
+      margin: 4px 0
+    }
+
+    .notice {
+      padding: 13px 15px;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 12px;
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 15px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    @media(max-width:1100px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .layout-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:760px) {
+      .sidebar {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+        transition: .2s
+      }
+
+      .sidebar.open {
+        width: 252px;
+        padding: 22px 15px;
+        box-shadow: 20px 0 50px #0f172a40
+      }
+
+      .main {
+        margin-left: 0
+      }
+
+      .topbar {
+        padding: 0 15px;
+        height: 68px
+      }
+
+      .mobile-menu {
+        display: inline-grid
+      }
+
+      .global-search {
+        width: min(44vw, 250px)
+      }
+
+      .top-actions .icon-btn:nth-child(2) {
+        display: none
+      }
+
+      .content {
+        padding: 22px 15px 40px
+      }
+
+      .welcome {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .welcome h1 {
+        font-size: 23px
+      }
+
+      .stats {
+        gap: 9px
+      }
+
+      .stat {
+        padding: 14px
+      }
+
+      .stat-num {
+        font-size: 24px
+      }
+
+      .stat-top {
+        font-size: 10px
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .product-image {
+        height: 105px
+      }
+
+      .panel {
+        padding: 15px
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .field.wide {
+        grid-column: auto
+      }
+    }
+
+    @media(max-width:420px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .global-search {
+        width: 38vw
+      }
+
+      .page-title {
+        font-size: 16px
+      }
+
+      .avatar {
+        display: none
+      }
+
+      .actions .btn {
+        padding: 9px 11px
+      }
+    }
+
+    .scan-modal {
+      width: min(680px, 100%)
+    }
+
+    .scanner-frame {
+      height: 245px;
+      background: #0f172a;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: #cbd5e1
+    }
+
+    .scanner-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none
+    }
+
+    .scanner-frame video.active {
+      display: block
+    }
+
+    .scanner-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      pointer-events: none
+    }
+
+    .scanner-overlay.active {
+      display: grid
+    }
+
+    .scanner-overlay span {
+      width: min(76%, 390px);
+      height: 115px;
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      box-shadow: 0 0 0 999px #02061755
+    }
+
+    .scanner-frame #scannerPlaceholder {
+      position: absolute;
+      font-size: 13px
+    }
+
+    .scan-actions,
+    .scan-entry {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .scan-actions {
+      margin-top: 12px
+    }
+
+    .scan-entry input {
+      flex: 1;
+      min-width: 170px;
+      border: 1px solid #dbe2ec;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 12px
+    }
+
+    .scan-history {
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
+      padding-top: 14px
+    }
+
+    .movement-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #f1f5f9
+    }
+
+    .movement-row b {
+      font-size: 11px
+    }
+
+    .movement-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .movement-in {
+      color: #059669
+    }
+
+    .movement-out {
+      color: #dc2626
+    }
+
+    .stock-current {
+      padding: 13px;
+      background: #eff6ff;
+      border-radius: 11px;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 15px
+    }
+
+    #page-dashboard .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .stat[data-goto] {
+      display: block;
+      color: inherit;
+      font: inherit;
+      text-align: left
+    }
+
+    .stat[data-goto]>span {
+      display: block
+    }
+
+    .stat[data-goto]>.stat-top {
+      display: flex
+    }
+
+    .stat[data-goto]:hover,
+    .stat[data-goto]:focus-visible {
+      border-color: var(--blue)
+    }
+
+    .stat[data-goto]:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px
+    }
+
+    @media(max-width:760px) {
+      #page-dashboard .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">📦</div>
+        <div><strong>SmartStock Pro</strong><small>INVENTORY INTELLIGENCE</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="active" data-page="dashboard"><span class="ico">▦</span>Overview</button>
+        <button data-page="products"><span class="ico">▣</span>All products</button>
+        <button data-page="critical"><span class="ico">🚨</span>Critical stock <span id="criticalNav"
+            style="margin-left:auto;background:#ef4444;color:white;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
+        <button data-page="low"><span class="ico">⚠</span>Low stock</button>
+        <button data-page="analytics"><span class="ico">▥</span>Analytics</button>
+      </nav>
+      <div class="nav-label">MANAGE</div>
+      <nav class="nav">
+        <button id="addNav"><span class="ico">＋</span>Add product</button>
+        <button data-page="settings"><span class="ico">⚙</span>Settings & data</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="online-pill"><span class="online-dot"></span><b>Offline inventory</b><br>Camera / USB barcode
+          scanning · Open Food Facts</div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+          <div>
+            <div class="eyebrow">SMART INVENTORY PLATFORM</div>
+            <div class="page-title" id="pageTitle">Overview</div>
+          </div>
+        </div>
+        <div class="global-search"><input id="globalSearch" placeholder="Search products, barcode..."
+            autocomplete="off"></div>
+        <div class="top-actions"><button id="installApp" type="button">＋ Install app</button><button class="icon-btn"
+            id="notifyBtn" title="Stock alerts">♧</button><button class="icon-btn" id="themeBtn"
+            title="Toggle theme">◐</button>
+          <div class="avatar">SS</div>
+        </div>
+      </header>
+      <div class="content">
+        <section class="section active" id="page-dashboard">
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">YOUR INVENTORY AT A GLANCE</div>
+              <h1>Good day! 👋</h1>
+              <p>Here's what's happening with your stock today.</p>
+            </div>
+            <div class="actions"><button class="btn secondary" id="exportBtn">⇩ Export data</button><button
+                class="btn primary" id="addBtn">＋ Add product</button></div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-top">Total products <span class="stat-icon">📦</span></div>
+              <div class="stat-num" id="statTotal">0</div>
+              <div class="stat-foot">Unique inventory items</div>
+            </div>
+            <button type="button" class="stat low" data-goto="low" aria-controls="page-low">
+              <span class="stat-top">Low stock <span class="stat-icon" aria-hidden="true">⚠️</span></span>
+              <span class="stat-num" id="statLow">0</span>
+              <span class="stat-foot">View low stock →</span>
+            </button>
+            <button type="button" class="stat critical" data-goto="critical" aria-controls="page-critical">
+              <span class="stat-top">Critical stock <span class="stat-icon" aria-hidden="true">🚨</span></span>
+              <span class="stat-num" id="statCritical">0</span>
+              <span class="stat-foot">View critical stock →</span>
+            </button>
+          </div>
+          <div class="layout-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Inventory overview</h2>
+                  <p>Stock levels by product category</p>
+                </div><button class="link-btn" data-goto="analytics">View analytics →</button>
+              </div>
+              <div class="chart" id="categoryChart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Needs attention</h2>
+                  <p>Critical products that need restocking</p>
+                </div><button class="link-btn" data-goto="critical">View all →</button>
+              </div>
+              <div class="attention-list" id="attentionPreview"></div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:17px">
+            <div class="panel-head">
+              <div>
+                <h2>Recently added products</h2>
+                <p>Your latest inventory updates</p>
+              </div><button class="link-btn" data-goto="products">See all products →</button>
+            </div>
+            <div class="table-wrap" id="recentTable"></div>
+          </div>
+        </section>
+        <section class="section" id="page-products">
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">PRODUCT CATALOGUE</div>
+              <h1>All products</h1>
+              <p>Manage every item in your inventory from one place.</p>
+            </div>
+            <div class="actions"><button class="btn secondary" id="scanLookup">▦ Scan / Buy / Sell</button><button
+                class="btn primary" id="addBtn2">＋ Add product</button></div>
+          </div>
+          <div class="toolbar">
+            <div class="filters" id="categoryFilters"></div>
+            <div class="toolbar-right"><select id="sortSelect">
+                <option value="name">Sort: Name</option>
+                <option value="qtyAsc">Stock: Low to high</option>
+                <option value="qtyDesc">Stock: High to low</option>
+                <option value="priceDesc">Price: High to low</option>
+              </select>
+              <div class="view-switch"><button class="active" id="gridView">▦</button><button id="tableView">☷</button>
+              </div>
+            </div>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+          <div id="productTable" class="table-wrap hidden"></div>
+        </section>
+        <section class="section" id="page-critical">
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">URGENT RESTOCK LIST</div>
+              <h1>Critical stock 🚨</h1>
+              <p>Only products at 50% or less of their minimum stock threshold.</p>
+            </div><button class="btn secondary" id="criticalExport">⇩ Export critical list</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Immediate attention required</h2>
+                <p id="criticalCaption">0 critical products</p>
+              </div>
+            </div>
+            <div id="criticalTable" class="table-wrap"></div>
+          </div>
+        </section>
+        <section class="section" id="page-low">
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">REORDER PLANNING</div>
+              <h1>Low stock</h1>
+              <p>Products at or below their minimum stock level.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Reorder suggestions</h2>
+            </div>
+            <div id="lowTable" class="table-wrap"></div>
+          </div>
+        </section>
+        <section class="section" id="page-analytics">
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">BUSINESS INSIGHTS</div>
+              <h1>Analytics</h1>
+              <p>Understand stock distribution, value and replenishment needs.</p>
+            </div><button class="btn secondary" id="analyticsExport">⇩ Export report</button>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-top">Total units in stock <span class="stat-icon">▤</span></div>
+              <div class="stat-num" id="unitsTotal">0</div>
+              <div class="stat-foot">Across all products</div>
+            </div>
+            <div class="stat">
+              <div class="stat-top">Potential sales value <span class="stat-icon">₹</span></div>
+              <div class="stat-num" id="salesValue">₹0</div>
+              <div class="stat-foot">Selling price × quantity</div>
+            </div>
+            <div class="stat">
+              <div class="stat-top">Estimated margin <span class="stat-icon">↗</span></div>
+              <div class="stat-num" id="marginValue">₹0</div>
+              <div class="stat-foot">Before expenses and tax</div>
+            </div>
+            <div class="stat">
+              <div class="stat-top">Categories <span class="stat-icon">▦</span></div>
+              <div class="stat-num" id="categoryTotal">0</div>
+              <div class="stat-foot">Categories in use</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Category stock distribution</h2>
+                <p>Current units grouped by category</p>
+              </div>
+            </div>
+            <div id="analyticsBars"></div>
+          </div>
+        </section>
+        <section class="section" id="page-settings">
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">PREFERENCES & BACKUP</div>
+              <h1>Settings & data</h1>
+              <p>Manage your inventory and backups.</p>
+            </div>
+          </div>
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <h2>Data management</h2>
+            </div>
+            <div class="settings-row">
+              <div><strong>Export full backup</strong>
+                <p>Download all products and product details as JSON.</p>
+              </div><button class="btn secondary" id="settingsExport">Export JSON</button>
+            </div>
+            <div class="settings-row">
+              <div><strong>Import backup</strong>
+                <p>Restore inventory from a previously exported JSON file.</p>
+              </div><button class="btn secondary" id="importBtn">Import file</button><input type="file" id="importFile"
+                accept=".json,application/json" class="hidden">
+            </div>
+            <div class="settings-row">
+              <div><strong>Download CSV</strong>
+                <p>Open your product list in Excel or Google Sheets.</p>
+              </div><button class="btn secondary" id="csvBtn">Export CSV</button>
+            </div>
+            <div class="settings-row">
+              <div><strong>Stock movement history</strong>
+                <p>Download purchases and sales recorded by barcode or manual adjustment.</p>
+              </div><button class="btn secondary" id="movementExport">Export movements</button>
+            </div>
+            <div class="settings-row">
+              <div><strong>Clear all inventory</strong>
+                <p>Remove all products from this browser. Export a backup first.</p>
+              </div><button class="btn danger" id="clearBtn">Clear inventory</button>
+            </div>
+            <div class="settings-row">
+              <div><strong>Browser storage</strong>
+                <p>Your inventory is saved on this device in local browser storage.</p>
+              </div><span class="stock-tag tag-critical" style="background:#dcfce7;color:#166534">Enabled</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="modal-bg" id="productModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Add product</h2>
+          <p id="modalSubtitle">Enter product and stock information</p>
+        </div><button class="close" id="closeModal">✕</button>
+      </div>
+      <form id="productForm">
+        <div class="modal-body"><input type="hidden" id="pId">
+          <div class="form-grid">
+            <div class="field"><label>PRODUCT NAME *</label><input id="pName" required placeholder="e.g. Basmati Rice">
+            </div>
+            <div class="field"><label>BARCODE / SKU</label><input id="pBarcode" placeholder="Scan or enter barcode">
+            </div>
+            <div class="field"><label>CATEGORY *</label><select id="pCategory">
+                <option value="dairy">Dairy</option>
+                <option value="grains">Grains & Pulses</option>
+                <option value="produce">Fresh Produce</option>
+                <option value="snacks">Snacks & Drinks</option>
+                <option value="spices">Spices & Oils</option>
+                <option value="other">Others</option>
+              </select></div>
+            <div class="field"><label>UNIT *</label><select id="pUnit">
+                <option value="pcs">Pieces (pcs)</option>
+                <option value="kg">Kilograms (kg)</option>
+                <option value="g">Grams (g)</option>
+                <option value="L">Litres (L)</option>
+                <option value="mL">Millilitres (mL)</option>
+                <option value="pack">Pack</option>
+                <option value="box">Box</option>
+              </select></div>
+            <div class="field"><label>CURRENT STOCK *</label><input id="pQty" type="number" min="0" step="any" required
+                placeholder="0"></div>
+            <div class="field"><label>MINIMUM STOCK ALERT *</label><input id="pMin" type="number" min="0" step="any"
+                required placeholder="5"></div>
+            <div class="field"><label>PURCHASE PRICE (₹)</label><input id="pCost" type="number" min="0" step="0.01"
+                placeholder="0.00"></div>
+            <div class="field"><label>SELLING PRICE (₹)</label><input id="pPrice" type="number" min="0" step="0.01"
+                placeholder="0.00"></div>
+            <div class="field"><label>SUPPLIER / BRAND</label><input id="pSupplier" placeholder="Supplier or brand">
+            </div>
+            <div class="field"><label>EXPIRY DATE</label><input id="pExpiry" type="date"></div>
+            <input id="pImage" type="hidden">
+            <div class="field wide"><label>UPLOAD PRODUCT IMAGE</label><input id="pImageFile" type="file"
+                accept="image/*"></div>
+            <div class="field wide"><label>DESCRIPTION / NOTES</label><textarea id="pNotes" rows="3"
+                placeholder="Product details, storage notes, specifications..."></textarea></div>
+          </div>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn danger hidden" id="deleteProductBtn">Delete
+            product</button>
+          <div class="modal-foot-right"><button type="button" class="btn secondary"
+              id="cancelModal">Cancel</button><button type="submit" class="btn primary">Save product</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-bg" id="scannerModal">
+    <div class="modal scan-modal">
+      <div class="modal-head">
+        <div>
+          <h2>Scan product barcode</h2>
+          <p>Scan an item to record a purchase or sale.</p>
+        </div><button class="close" id="closeScanner">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="scanner-frame"><video id="scannerVideo" playsinline muted></video>
+          <div class="scanner-overlay"><span></span></div>
+          <div id="scannerPlaceholder">📷 Camera preview appears here</div>
+        </div>
+        <div class="scan-actions"><button class="btn primary" id="startCamera">Start camera scanner</button><button
+            class="btn secondary" id="stopCamera" disabled>Stop camera</button></div>
+        <div class="notice" id="scannerHelp">Allow camera access when prompted, or enter a barcode below.</div>
+        <div class="field" style="margin-top:15px"><label>BARCODE NUMBER (also supports USB barcode scanners)</label>
+          <div class="scan-entry"><input id="manualBarcode" inputmode="numeric" autocomplete="off"
+              placeholder="Scan with a USB scanner or type barcode"><button class="btn primary" id="submitBarcode">Find
+              product</button></div>
+        </div>
+        <div class="settings-row" style="margin-top:12px">
+          <div><strong>Don't have a barcode yet?</strong>
+            <p>Add the product manually and attach a barcode later.</p>
+          </div><button class="btn secondary" id="addUnknownProduct">Add product</button>
+        </div>
+        <div class="scan-history"><strong>Recent stock movements</strong>
+          <div id="movementHistory" class="muted" style="font-size:11px;margin-top:8px">No movements recorded yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-bg" id="stockActionModal">
+    <div class="modal" style="width:min(520px,100%)">
+      <div class="modal-head">
+        <div>
+          <h2 id="stockActionTitle">Record stock movement</h2>
+          <p id="stockActionProduct">Product</p>
+        </div><button class="close" id="closeStockAction">✕</button>
+      </div>
+      <form id="stockActionForm">
+        <div class="modal-body">
+          <div class="stock-current" id="stockCurrent">Current stock: —</div>
+          <div class="field"><label>TRANSACTION TYPE</label><select id="stockActionType">
+              <option value="purchase">Purchase / Stock in (+)</option>
+              <option value="sale">Sale / Stock out (−)</option>
+            </select></div>
+          <div class="field" style="margin-top:14px"><label>QUANTITY *</label><input id="stockActionQty" type="number"
+              min="0.001" step="any" value="1" required></div>
+          <div class="field" style="margin-top:14px"><label>NOTE (OPTIONAL)</label><input id="stockActionNote"
+              maxlength="120" placeholder="Invoice number, customer, reason..."></div>
+          <p class="muted" id="stockActionPreview" style="font-size:12px;margin:12px 0 0"></p>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn secondary" id="cancelStockAction">Cancel</button>
+          <div class="modal-foot-right"><button type="submit" class="btn primary">Confirm movement</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script defer src="./vendor/zxing-reader-bytes.js"></script>
+  <script defer src="./vendor/barcode-detector-3.2.6.js"></script>
+  <script>
+    const KEY = 'colorful_stock_inventory_v2';
+    const categories = { dairy: { label: 'Dairy', emoji: '🥛', color: '#60a5fa' }, grains: { label: 'Grains & Pulses', emoji: '🌾', color: '#f59e0b' }, produce: { label: 'Fresh Produce', emoji: '🥬', color: '#10b981' }, snacks: { label: 'Snacks & Drinks', emoji: '🧃', color: '#a78bfa' }, spices: { label: 'Spices & Oils', emoji: '🌶️', color: '#f87171' }, other: { label: 'Others', emoji: '🏷️', color: '#94a3b8' } };
+    const defaults = [{ id: 1, barcode: '5000159461122', name: 'Snickers Bar', cat: 'snacks', qty: 24, unit: 'pcs', min: 10, cost: 35, price: 45, supplier: 'Mars', notes: 'Chocolate bar' }, { id: 2, barcode: '4011', name: 'Fresh Bananas', cat: 'produce', qty: 2.5, unit: 'kg', min: 5, cost: 35, price: 55, supplier: 'Local market' }, { id: 3, barcode: '8901030922888', name: 'Basmati Rice', cat: 'grains', qty: 15, unit: 'kg', min: 10, cost: 85, price: 110, supplier: 'Rice supplier' }];
+    let inventory = load(), page = 'dashboard', filter = 'all', view = 'grid', search = '', toastTimer = null;
+    const MOVEMENT_KEY = 'smartstock_stock_movements_v1';
+    let movements = loadMovements(), activeStockProduct = null, scannerSession = null;
+    function load() { try { let v = localStorage.getItem(KEY); return v ? JSON.parse(v) : defaults.map(x => ({ ...x })) } catch (e) { return defaults.map(x => ({ ...x })) } }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(inventory)) } catch (e) { toast('Storage is full. Remove product images or export a backup.') } }
+    function loadMovements() { try { return JSON.parse(localStorage.getItem(MOVEMENT_KEY) || '[]') } catch (e) { return [] } }
+    function saveMovements() { try { localStorage.setItem(MOVEMENT_KEY, JSON.stringify(movements)) } catch (e) { toast('Could not save stock movement history.') } }
+    function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }) }
+    function status(p) { if (Number(p.qty) <= Number(p.min) * .5) return 'critical'; if (Number(p.qty) <= Number(p.min)) return 'low'; return 'good' }
+    function toast(s) { let el = document.getElementById('toast'); el.textContent = s; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000) }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+    function hasLocalImage(product) {
+      return typeof product.image === 'string' && /^data:image\/[a-z0-9.+-]+;base64,/i.test(product.image);
+    }
+    function img(p) { return hasLocalImage(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">` : `<span class="emoji">${(categories[p.cat] || categories.other).emoji}</span>` }
+    function badge(p) { let st = status(p); return `<span class="stock-tag ${st === 'critical' ? 'tag-critical' : st === 'low' ? 'tag-low' : ''}" style="${st === 'good' ? 'background:#dcfce7;color:#166534' : ''}">${st === 'critical' ? 'CRITICAL' : st === 'low' ? 'LOW STOCK' : 'IN STOCK'}</span>` }
+    function navigate(next) { page = next; document.querySelectorAll('.section').forEach(x => x.classList.remove('active')); document.getElementById('page-' + next).classList.add('active'); document.querySelectorAll('.nav [data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === next)); document.getElementById('pageTitle').textContent = ({ dashboard: 'Overview', products: 'All products', critical: 'Critical stock', low: 'Low stock', analytics: 'Analytics', settings: 'Settings & data' })[next]; document.getElementById('sidebar').classList.remove('open'); render() }
+    document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.goto)));
+    document.getElementById('menuBtn').onclick = () => document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('globalSearch').addEventListener('input', e => { search = e.target.value.toLowerCase(); navigate('products'); document.getElementById('globalSearch').focus() });
+    document.getElementById('addBtn').onclick = document.getElementById('addBtn2').onclick = document.getElementById('addNav').onclick = () => openModal();
+    function openModal(id) { let p = inventory.find(x => x.id === id) || {}; document.getElementById('productForm').reset(); document.getElementById('pId').value = p.id || ''; document.getElementById('modalTitle').textContent = id ? 'Product details & upgrade' : 'Add new product'; document.getElementById('modalSubtitle').textContent = id ? 'Edit product information, pricing and stock' : 'Add all important product information to your catalogue'; document.getElementById('deleteProductBtn').classList.toggle('hidden', !id); for (let [field, key] of Object.entries({ pName: 'name', pBarcode: 'barcode', pCategory: 'cat', pUnit: 'unit', pQty: 'qty', pMin: 'min', pCost: 'cost', pPrice: 'price', pSupplier: 'supplier', pExpiry: 'expiry', pImage: 'image', pNotes: 'notes' })) { document.getElementById(field).value = p[key] ?? (field === 'pCategory' ? 'snacks' : field === 'pUnit' ? 'pcs' : '') } document.getElementById('productModal').classList.add('open') }
+    function closeModal() { document.getElementById('productModal').classList.remove('open') }
+    document.getElementById('closeModal').onclick = document.getElementById('cancelModal').onclick = closeModal;
+    document.getElementById('productModal').addEventListener('click', e => { if (e.target.id === 'productModal') closeModal() });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeScanner(); closeStockAction() } });
+    document.getElementById('pImageFile').addEventListener('change', e => { let f = e.target.files[0]; if (!f) return; if (f.size > 2 * 1024 * 1024) { toast('Please choose an image smaller than 2 MB.'); e.target.value = ''; return } let r = new FileReader(); r.onload = () => document.getElementById('pImage').value = r.result; r.readAsDataURL(f) });
+    document.getElementById('productForm').addEventListener('submit', e => { e.preventDefault(); let id = Number(document.getElementById('pId').value); let old = inventory.find(x => x.id === id); let qty = Number(val('pQty')), min = Number(val('pMin')), cost = val('pCost') === '' ? 0 : Number(val('pCost')), price = val('pPrice') === '' ? 0 : Number(val('pPrice')); if ([qty, min, cost, price].some(x => !Number.isFinite(x) || x < 0)) { toast('Enter valid non-negative stock and price values.'); return } let p = { id: id || Date.now(), name: val('pName').trim(), barcode: val('pBarcode').trim(), cat: val('pCategory'), unit: val('pUnit'), qty, min, cost, price, supplier: val('pSupplier').trim(), expiry: val('pExpiry'), image: val('pImage').trim(), notes: val('pNotes').trim(), updatedAt: new Date().toISOString() }; if (old) Object.assign(old, p); else inventory.unshift(p); save(); closeModal(); render(); toast(old ? 'Product updated successfully' : 'Product added successfully') });
+    function val(id) { return document.getElementById(id).value }
+    document.getElementById('deleteProductBtn').onclick = () => { let id = Number(val('pId')); if (confirm('Delete this product permanently?')) { inventory = inventory.filter(x => x.id !== id); save(); closeModal(); render(); toast('Product deleted') } };
+    document.getElementById('scanLookup').onclick = () => openScanner();
+    function openProduct(id) { openModal(id) }
+    function adjust(id, delta) { let p = inventory.find(x => x.id === id); if (!p) return; let step = ({ kg: .5, g: 50, L: .5, mL: 100 })[p.unit] || 1; openStockAction(p, delta > 0 ? 'purchase' : 'sale', step) }
+    function normalizeBarcode(code) { return String(code || '').replace(/\s+/g, '').trim() }
+    function findByBarcode(code) { let normalized = normalizeBarcode(code); return inventory.find(p => normalizeBarcode(p.barcode) === normalized) }
+    function openScanner() { document.getElementById('scannerModal').classList.add('open'); document.getElementById('manualBarcode').value = ''; renderMovements(); setTimeout(() => document.getElementById('manualBarcode').focus(), 100) }
+    function closeScanner() { stopScanner(); document.getElementById('scannerModal').classList.remove('open') }
+    document.getElementById('closeScanner').onclick = closeScanner;
+    document.getElementById('scannerModal').addEventListener('click', e => { if (e.target.id === 'scannerModal') closeScanner() });
+    function renderMovements() { let box = document.getElementById('movementHistory'); if (!movements.length) { box.textContent = 'No movements recorded yet.'; return } box.innerHTML = movements.slice(0, 6).map(m => `<div class="movement-row"><div><b>${esc(m.name)}</b><small>${m.type === 'purchase' ? 'Purchase' : 'Sale'} · ${new Date(m.at).toLocaleString()}${m.note ? ' · ' + esc(m.note) : ''}</small></div><b class="${m.type === 'purchase' ? 'movement-in' : 'movement-out'}">${m.type === 'purchase' ? '+' : '−'}${m.qty} ${esc(m.unit)}</b></div>`).join('') }
+    function scanResult(code) { code = normalizeBarcode(code); if (!code) return; document.getElementById('manualBarcode').value = code; let p = findByBarcode(code); if (p) { closeScanner(); openStockAction(p, 'sale', 1) } else { stopScanner(); toast('Barcode not found. Add this product to your catalogue.'); if (confirm('No product matches barcode ' + code + '. Add it now?')) { closeScanner(); openModal(); document.getElementById('pBarcode').value = code; document.getElementById('pName').focus() } } }
+    document.getElementById('submitBarcode').onclick = () => scanResult(document.getElementById('manualBarcode').value);
+    document.getElementById('manualBarcode').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); scanResult(e.target.value) } });
+    document.getElementById('addUnknownProduct').onclick = () => { let code = normalizeBarcode(document.getElementById('manualBarcode').value); closeScanner(); openModal(); if (code) document.getElementById('pBarcode').value = code };
+    const scannerFormats = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'qr_code'];
+    let scannerDecoderOverrides;
+
+    async function createScannerDecoder() {
+      const NativeDetector = window.BarcodeDetector;
+      if (NativeDetector) {
+        try {
+          const supported = await NativeDetector.getSupportedFormats();
+          const formats = scannerFormats.filter(format => supported.includes(format));
+          if (formats.length) return new NativeDetector({ formats });
+        } catch {
+          // Some browsers expose the API without a usable native decoder.
+        }
+      }
+      const fallback = window.BarcodeDetectionAPI;
+      if (!fallback) throw new Error('Barcode decoder script unavailable');
+      scannerDecoderOverrides ??= { wasmBinary: window.smartStockDecoderBytes() };
+      await fallback.prepareZXingModule({
+        overrides: scannerDecoderOverrides,
+        fireImmediately: true
+      });
+      return new fallback.BarcodeDetector({ formats: scannerFormats });
+    }
+
+    async function startScanner() {
+      if (scannerSession) return;
+      const video = document.getElementById('scannerVideo');
+      const help = document.getElementById('scannerHelp');
+      if (!navigator.mediaDevices?.getUserMedia) {
+        help.textContent = 'Camera access is unavailable in this browser. Use a USB scanner or enter the barcode below.';
+        return;
+      }
+
+      const session = { stream: null, timer: null };
+      scannerSession = session;
+      document.getElementById('startCamera').disabled = true;
+      document.getElementById('stopCamera').disabled = false;
+      help.textContent = 'Starting camera…';
+      let errorMessage = 'Could not load the barcode decoder. Reload the page or enter the barcode below.';
+      try {
+        const decoder = await createScannerDecoder();
+        if (scannerSession !== session) return;
+        errorMessage = 'Could not start the camera. Check that it is connected and available.';
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        if (scannerSession !== session) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        session.stream = stream;
+        video.srcObject = stream;
+        await video.play();
+        if (scannerSession !== session) return;
+        video.classList.add('active');
+        document.getElementById('scannerPlaceholder').style.display = 'none';
+        document.querySelector('.scanner-overlay').classList.add('active');
+        help.textContent = 'Point the camera at the product barcode. Hold steady until it is detected.';
+        document.getElementById('manualBarcode').focus();
+        scanFrameLoop(session, decoder, video);
+      } catch (error) {
+        if (scannerSession !== session) return;
+        stopScanner();
+        if (error.name === 'NotAllowedError') {
+          errorMessage = 'Camera permission was denied. Allow camera access in browser settings and try again.';
+        } else if (error.name === 'NotFoundError') {
+          errorMessage = 'No camera was found. Connect or enable a webcam, then try again.';
+        }
+        help.textContent = errorMessage;
+      }
+    }
+
+    async function scanFrameLoop(session, decoder, video) {
+      if (scannerSession !== session) return;
+      if (video.readyState >= 2) {
+        try {
+          const codes = await decoder.detect(video);
+          if (scannerSession !== session) return;
+          if (codes.length) {
+            stopScanner();
+            scanResult(codes[0].rawValue);
+            return;
+          }
+        } catch {
+          if (scannerSession !== session) return;
+          stopScanner();
+          document.getElementById('scannerHelp').textContent =
+            'Could not read camera frames. Restart the scanner or enter the barcode below.';
+          return;
+        }
+      }
+      session.timer = setTimeout(() => scanFrameLoop(session, decoder, video), 120);
+    }
+
+    function stopScanner() {
+      const session = scannerSession;
+      scannerSession = null;
+      if (session) {
+        clearTimeout(session.timer);
+        session.stream?.getTracks().forEach(track => track.stop());
+      }
+      const video = document.getElementById('scannerVideo');
+      video.pause();
+      video.srcObject = null;
+      video.classList.remove('active');
+      document.getElementById('scannerPlaceholder').style.display = 'block';
+      document.querySelector('.scanner-overlay').classList.remove('active');
+      document.getElementById('startCamera').disabled = false;
+      document.getElementById('stopCamera').disabled = true;
+    }
+    document.getElementById('startCamera').onclick = startScanner; document.getElementById('stopCamera').onclick = stopScanner;
+    function openStockAction(product, type = 'sale', qty = 1) { activeStockProduct = product; document.getElementById('stockActionTitle').textContent = type === 'purchase' ? 'Record purchase' : 'Record sale'; document.getElementById('stockActionProduct').textContent = product.name + ' · ' + (product.barcode || 'No barcode'); document.getElementById('stockCurrent').textContent = 'Current stock: ' + product.qty + ' ' + product.unit; document.getElementById('stockActionType').value = type; document.getElementById('stockActionQty').value = qty; document.getElementById('stockActionNote').value = ''; document.getElementById('stockActionModal').classList.add('open'); updateStockPreview() }
+    function closeStockAction() { document.getElementById('stockActionModal').classList.remove('open'); activeStockProduct = null }
+    document.getElementById('closeStockAction').onclick = document.getElementById('cancelStockAction').onclick = closeStockAction;
+    document.getElementById('stockActionModal').addEventListener('click', e => { if (e.target.id === 'stockActionModal') closeStockAction() });
+    function updateStockPreview() { let p = activeStockProduct; if (!p) return; let qty = Number(val('stockActionQty')) || 0, type = val('stockActionType'), next = Number(p.qty) + (type === 'purchase' ? qty : -qty); document.getElementById('stockActionTitle').textContent = type === 'purchase' ? 'Record purchase' : 'Record sale'; document.getElementById('stockActionPreview').textContent = 'New stock after this movement: ' + Math.max(0, next) + ' ' + p.unit + (type === 'sale' && next < 0 ? ' — Not enough stock!' : '') }
+    document.getElementById('stockActionType').onchange = updateStockPreview; document.getElementById('stockActionQty').oninput = updateStockPreview;
+    document.getElementById('stockActionForm').addEventListener('submit', e => { e.preventDefault(); let p = activeStockProduct; if (!p) return; let qty = Number(val('stockActionQty')), type = val('stockActionType'); if (!Number.isFinite(qty) || qty <= 0) { toast('Enter a quantity greater than zero.'); return } if (type === 'sale' && qty > Number(p.qty)) { toast('Sale quantity exceeds available stock. Current stock: ' + p.qty + ' ' + p.unit); return } let before = Number(p.qty); p.qty = Math.round((before + (type === 'purchase' ? qty : -qty)) * 10000) / 10000; p.updatedAt = new Date().toISOString(); movements.unshift({ id: Date.now(), productId: p.id, name: p.name, barcode: p.barcode || '', type, qty, unit: p.unit, before, after: p.qty, unitPrice: type === 'purchase' ? Number(p.cost || 0) : Number(p.price || 0), note: val('stockActionNote').trim(), at: new Date().toISOString() }); movements = movements.slice(0, 500); save(); saveMovements(); closeStockAction(); render(); toast((type === 'purchase' ? 'Purchase recorded. Stock increased to ' : 'Sale recorded. Stock reduced to ') + p.qty + ' ' + p.unit) })
+    function productRows(items) { if (!items.length) return '<div class="empty">No products found. Add a product to get started.</div>'; return `<table class="table"><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>STOCK</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>${items.map(p => `<tr><td><div class="table-product"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">` : (categories[p.cat] || categories.other).emoji}</div><div><strong onclick="openProduct(${p.id})">${esc(p.name)}</strong><small>${esc(p.barcode || 'No barcode')}</small></div></div></td><td>${(categories[p.cat] || categories.other).label}</td><td><b>${p.qty} ${esc(p.unit)}</b><small style="display:block;color:#94a3b8">Min ${p.min}</small></td><td>${money(p.price)}</td><td>${badge(p)}</td><td><button class="small-btn" onclick="adjust(${p.id},-1)">−</button> <button class="small-btn" onclick="adjust(${p.id},1)">＋</button> <button class="small-btn" onclick="openProduct(${p.id})">Edit</button></td></tr>`).join('')}</tbody></table>` }
+    function render() {
+      let critical = inventory.filter(p => status(p) === 'critical'), low = inventory.filter(p => status(p) !== 'good'); document.getElementById('statTotal').textContent = inventory.length; document.getElementById('statLow').textContent = low.length; document.getElementById('statCritical').textContent = critical.length; document.getElementById('criticalNav').textContent = critical.length;
+      let catCounts = Object.keys(categories).map(k => ({ k, n: inventory.filter(p => p.cat === k).reduce((a, p) => a + Number(p.qty || 0), 0) })); let max = Math.max(1, ...catCounts.map(x => x.n)); document.getElementById('categoryChart').innerHTML = catCounts.map(x => `<div class="bar-col"><div class="bar-value">${x.n.toLocaleString('en-IN')}</div><div class="bar" style="height:${Math.max(3, x.n / max * 72)}%;background:linear-gradient(180deg,${categories[x.k].color},${categories[x.k].color}99)"></div><div class="bar-label">${categories[x.k].label.split(' ')[0]}</div></div>`).join('');
+      document.getElementById('attentionPreview').innerHTML = critical.length ? critical.slice(0, 5).map(p => `<div class="attention-item"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover">` : (categories[p.cat] || categories.other).emoji}</div><div class="attention-info"><strong>${esc(p.name)}</strong><small>${p.qty} ${esc(p.unit)} left · minimum ${p.min}</small></div>${badge(p)}<button class="small-btn" onclick="openProduct(${p.id})">↗</button></div>`).join('') : '<div class="empty">🎉 No critical stock items. Great work!</div>';
+      document.getElementById('recentTable').innerHTML = productRows([...inventory].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0, 5));
+      let cats = document.getElementById('categoryFilters'); cats.innerHTML = `<button class="chip ${filter === 'all' ? 'active' : ''}" data-cat="all">All products</button>` + Object.entries(categories).map(([k, v]) => `<button class="chip ${filter === k ? 'active' : ''}" data-cat="${k}">${v.emoji} ${v.label}</button>`).join(''); cats.querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.cat; render() });
+      let items = inventory.filter(p => (filter === 'all' || p.cat === filter) && (!search || p.name.toLowerCase().includes(search) || String(p.barcode || '').toLowerCase().includes(search))).sort((a, b) => { let s = val('sortSelect') || 'name'; return s === 'qtyAsc' ? a.qty - b.qty : s === 'qtyDesc' ? b.qty - a.qty : s === 'priceDesc' ? b.price - a.price : a.name.localeCompare(b.name) });
+      document.getElementById('productGrid').innerHTML = items.length ? items.map(p => `<article class="product-card"><div class="product-image">${hasLocalImage(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="emoji" style="display:none">${(categories[p.cat] || categories.other).emoji}</span>` : `<span class="emoji">${(categories[p.cat] || categories.other).emoji}</span>`}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:7px"><span class="eyebrow">${(categories[p.cat] || categories.other).label}</span>${badge(p)}</div><h3 onclick="openProduct(${p.id})">${esc(p.name)}</h3><div class="product-meta"><span>${p.qty} ${esc(p.unit)} available</span><span>Min: ${p.min}</span></div><div class="product-bottom"><div><div class="price">${money(p.price)}</div><div class="product-meta">Purchase ${money(p.cost)}</div></div><div class="card-actions"><button class="small-btn" onclick="adjust(${p.id},-1)">−</button><button class="small-btn" onclick="adjust(${p.id},1)">＋</button><button class="small-btn" onclick="openProduct(${p.id})">✎</button></div></div></article>`).join('') : '<div class="empty" style="grid-column:1/-1">No products match your search.</div>';
+      document.getElementById('productTable').innerHTML = productRows(items); document.getElementById('productGrid').classList.toggle('hidden', view !== 'grid'); document.getElementById('productTable').classList.toggle('hidden', view !== 'table'); document.getElementById('gridView').classList.toggle('active', view === 'grid'); document.getElementById('tableView').classList.toggle('active', view === 'table');
+      document.getElementById('criticalCaption').textContent = critical.length + ' critical products'; document.getElementById('criticalTable').innerHTML = productRows(critical); document.getElementById('lowTable').innerHTML = productRows(low);
+      let units = inventory.reduce((a, p) => a + Number(p.qty || 0), 0), sales = inventory.reduce((a, p) => a + Number(p.price || 0) * Number(p.qty || 0), 0), cost = inventory.reduce((a, p) => a + Number(p.cost || 0) * Number(p.qty || 0), 0); document.getElementById('unitsTotal').textContent = units.toLocaleString('en-IN'); document.getElementById('salesValue').textContent = money(sales); document.getElementById('marginValue').textContent = money(sales - cost); document.getElementById('categoryTotal').textContent = new Set(inventory.map(p => p.cat)).size; document.getElementById('analyticsBars').innerHTML = catCounts.map(x => `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px"><b>${categories[x.k].emoji} ${categories[x.k].label}</b><span class="muted">${x.n} units</span></div><div style="height:9px;background:#f1f5f9;border-radius:20px;overflow:hidden"><div style="height:100%;width:${x.n / max * 100}%;background:${categories[x.k].color};border-radius:20px"></div></div></div>`).join('')
+    }
+    document.getElementById('sortSelect').onchange = render; document.getElementById('notifyBtn').onclick = () => { navigate('critical'); toast(inventory.filter(p => status(p) === 'critical').length ? inventory.filter(p => status(p) === 'critical').length + ' critical products need attention' : 'No critical stock alerts') }
+    document.getElementById('gridView').onclick = () => { view = 'grid'; render() }; document.getElementById('tableView').onclick = () => { view = 'table'; render() };
+    function download(name, content, type) { let a = document.createElement('a'), u = URL.createObjectURL(new Blob([content], { type })); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u) }
+    function exportJSON(items = inventory) { download('smartstock-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(items, null, 2), 'application/json') }
+    function exportCSV(items = inventory) { let keys = ['name', 'barcode', 'cat', 'qty', 'unit', 'min', 'cost', 'price', 'supplier', 'expiry', 'notes']; let csv = [keys.join(','), ...items.map(p => keys.map(k => '"' + String(p[k] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n'); download('smartstock-products.csv', csv, 'text/csv') }
+    document.getElementById('movementExport').onclick = () => { let keys = ['at', 'type', 'name', 'barcode', 'qty', 'unit', 'before', 'after', 'unitPrice', 'note']; let csv = [keys.join(','), ...movements.map(m => keys.map(k => '"' + String(m[k] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n'); download('smartstock-stock-movements.csv', csv, 'text/csv') };
+    ['exportBtn', 'settingsExport'].forEach(id => document.getElementById(id).onclick = () => exportJSON()); document.getElementById('csvBtn').onclick = () => exportCSV(); document.getElementById('criticalExport').onclick = () => exportCSV(inventory.filter(p => status(p) === 'critical')); document.getElementById('analyticsExport').onclick = () => exportCSV();
+    document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click(); document.getElementById('importFile').onchange = async e => { let f = e.target.files[0]; if (!f) return; try { let arr = JSON.parse(await f.text()); if (!Array.isArray(arr)) throw Error(); if (confirm('Replace current inventory with ' + arr.length + ' imported products?')) { inventory = arr; save(); render(); toast('Backup imported successfully') } } catch (err) { toast('Invalid backup file.') } e.target.value = '' };
+    document.getElementById('clearBtn').onclick = () => { if (confirm('This will permanently remove all inventory saved in this browser. Continue?')) { inventory = []; save(); render(); toast('Inventory cleared') } };
+    document.getElementById('themeBtn').onclick = () => { let dark = document.body.dataset.theme !== 'dark'; document.body.dataset.theme = dark ? 'dark' : ''; if (dark) { document.documentElement.style.setProperty('--bg', '#0f172a'); document.documentElement.style.setProperty('--surface', '#172033'); document.documentElement.style.setProperty('--text', '#e5e7eb'); document.documentElement.style.setProperty('--line', '#334155'); document.querySelectorAll('.panel,.stat,.product-card,.topbar,.product-modal').forEach(x => x.style.background = '#172033') } else location.reload() };
+    render();
+    // Install prompt: supported by Chromium browsers on Android and desktop.
+    let deferredInstallPrompt = null;
+    const installButton = document.getElementById('installApp');
+    window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredInstallPrompt = event; installButton.classList.add('show') });
+    installButton.addEventListener('click', async () => { if (!deferredInstallPrompt) { toast('Use your browser menu and choose Install app or Add to Home Screen.'); return } deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; installButton.classList.remove('show') });
+    window.addEventListener('appinstalled', () => { installButton.classList.remove('show'); toast('SmartStock installed successfully') });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline support could not be enabled:', err)));
+  </script>
+</body>
+
+</html>
