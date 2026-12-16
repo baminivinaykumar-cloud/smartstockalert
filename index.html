@@ -74,7 +74,37 @@
       padding: 25px 17px;
       display: flex;
       flex-direction: column;
-      z-index: 20
+      z-index: 20;
+      overflow: hidden;
+      transition: width .22s ease, padding .22s ease
+    }
+
+    .sidebar-control {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 8px
+    }
+
+    .sidebar-control .icon-btn {
+      color: #002aff;
+      background: #ffffff1a;
+      border-color: #ffffff55
+    }
+
+    .sidebar-control .icon-btn:hover {
+      background: #ffffff30
+    }
+
+    .sidebar-toggle svg,
+    .sidebar-menu-toggle svg {
+      display: block;
+      width: 20px;
+      height: 20px
+    }
+
+    .sidebar-toggle[hidden],
+    .sidebar-menu-toggle[hidden] {
+      display: none !important
     }
 
     .brand {
@@ -176,7 +206,8 @@
 
     .main {
       margin-left: 252px;
-      min-height: 100vh
+      min-height: 100vh;
+      transition: margin-left .22s ease
     }
 
     .topbar {
@@ -617,14 +648,14 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 13px
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px
     }
 
     .product-card {
       border: 1px solid var(--line);
       border-radius: 15px;
-      padding: 13px;
+      padding: 17px;
       background: white;
       transition: .18s;
       min-width: 0
@@ -636,7 +667,7 @@
     }
 
     .product-image {
-      height: 130px;
+      height: 170px;
       border-radius: 11px;
       background: linear-gradient(135deg, #f1f5f9, #eaf1ff);
       display: grid;
@@ -653,11 +684,11 @@
     }
 
     .product-image .emoji {
-      font-size: 42px
+      font-size: 52px
     }
 
     .product-card h3 {
-      font-size: 13px;
+      font-size: 16px;
       margin: 0 0 5px;
       white-space: nowrap;
       overflow: hidden;
@@ -670,7 +701,7 @@
     }
 
     .product-meta {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -686,7 +717,7 @@
     }
 
     .price {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 850
     }
 
@@ -699,8 +730,8 @@
       border: 1px solid var(--line);
       background: white;
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11px
+      padding: 8px 10px;
+      font-size: 13px
     }
 
     .small-btn:hover {
@@ -714,23 +745,23 @@
     .table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px
+      min-width: 900px
     }
 
     .table th {
       text-align: left;
-      font-size: 9px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: .8px;
       color: #94a3b8;
-      padding: 12px 10px;
+      padding: 15px 12px;
       border-bottom: 1px solid var(--line)
     }
 
     .table td {
-      padding: 12px 10px;
+      padding: 16px 12px;
       border-bottom: 1px solid #f1f5f9;
-      font-size: 11px
+      font-size: 13px
     }
 
     .table tr:hover td {
@@ -744,19 +775,30 @@
     }
 
     .table-product .mini-thumb {
-      width: 36px;
-      height: 36px
+      width: 46px;
+      height: 46px
     }
 
     .table-product strong {
       display: block;
-      font-size: 11px;
+      font-size: 13px;
       cursor: pointer
     }
 
     .table-product small {
       color: var(--muted);
-      font-size: 9px
+      font-size: 11px
+    }
+
+    .product-card .stock-tag,
+    .table .stock-tag {
+      font-size: 11px;
+      padding: 6px 9px
+    }
+
+    .table td .small-btn {
+      padding: 9px 11px;
+      font-size: 13px
     }
 
     .empty {
@@ -920,8 +962,8 @@
       display: none !important
     }
 
-    .mobile-menu {
-      display: none
+    .sidebar-toggle {
+      display: inline-grid
     }
 
     .settings-card {
@@ -961,6 +1003,17 @@
       color: var(--muted)
     }
 
+    @media(min-width:761px) {
+      .app.sidebar-collapsed .sidebar {
+        width: 0;
+        padding: 0
+      }
+
+      .app.sidebar-collapsed .main {
+        margin-left: 0
+      }
+    }
+
     @media(max-width:1100px) {
       .stats {
         grid-template-columns: repeat(2, 1fr)
@@ -996,10 +1049,6 @@
       .topbar {
         padding: 0 15px;
         height: 68px
-      }
-
-      .mobile-menu {
-        display: inline-grid
       }
 
       .global-search {
@@ -1044,7 +1093,7 @@
       }
 
       .product-image {
-        height: 105px
+        height: 140px
       }
 
       .panel {
@@ -1239,6 +1288,7 @@
 <body>
   <div class="app">
     <aside class="sidebar" id="sidebar">
+      <div class="sidebar-control"><button class="icon-btn sidebar-menu-toggle" id="sidebarMenuBtn" type="button" aria-label="Hide sidebar" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect><path d="M9 5v14M13 9h4M13 12.5h4"></path></svg></button></div>
       <div class="brand">
         <div class="brand-mark">📦</div>
         <div><strong>SmartStock Pro</strong><small>INVENTORY INTELLIGENCE</small></div>
@@ -1250,7 +1300,6 @@
         <button data-page="critical"><span class="ico">🚨</span>Critical stock <span id="criticalNav"
             style="margin-left:auto;background:#ef4444;color:white;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
         <button data-page="low"><span class="ico">⚠</span>Low stock</button>
-        <button data-page="analytics"><span class="ico">▥</span>Analytics</button>
       </nav>
       <div class="nav-label">MANAGE</div>
       <nav class="nav">
@@ -1264,7 +1313,7 @@
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="top-left"><button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+        <div class="top-left"><button class="icon-btn sidebar-toggle" id="menuBtn" type="button" aria-label="Hide sidebar" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"></rect><path d="M9 5v14M13 9h4M13 12.5h4"></path></svg></button>
           <div>
             <div class="eyebrow">SMART INVENTORY PLATFORM</div>
             <div class="page-title" id="pageTitle">Overview</div>
@@ -1306,16 +1355,7 @@
               <span class="stat-foot">View critical stock →</span>
             </button>
           </div>
-          <div class="layout-grid">
-            <div class="panel">
-              <div class="panel-head">
-                <div>
-                  <h2>Inventory overview</h2>
-                  <p>Stock levels by product category</p>
-                </div><button class="link-btn" data-goto="analytics">View analytics →</button>
-              </div>
-              <div class="chart" id="categoryChart"></div>
-            </div>
+          <div class="layout-grid" style="grid-template-columns:1fr">
             <div class="panel">
               <div class="panel-head">
                 <div>
@@ -1392,46 +1432,6 @@
               <h2>Reorder suggestions</h2>
             </div>
             <div id="lowTable" class="table-wrap"></div>
-          </div>
-        </section>
-        <section class="section" id="page-analytics">
-          <div class="welcome">
-            <div>
-              <div class="eyebrow">BUSINESS INSIGHTS</div>
-              <h1>Analytics</h1>
-              <p>Understand stock distribution, value and replenishment needs.</p>
-            </div><button class="btn secondary" id="analyticsExport">⇩ Export report</button>
-          </div>
-          <div class="stats">
-            <div class="stat">
-              <div class="stat-top">Total units in stock <span class="stat-icon">▤</span></div>
-              <div class="stat-num" id="unitsTotal">0</div>
-              <div class="stat-foot">Across all products</div>
-            </div>
-            <div class="stat">
-              <div class="stat-top">Potential sales value <span class="stat-icon">₹</span></div>
-              <div class="stat-num" id="salesValue">₹0</div>
-              <div class="stat-foot">Selling price × quantity</div>
-            </div>
-            <div class="stat">
-              <div class="stat-top">Estimated margin <span class="stat-icon">↗</span></div>
-              <div class="stat-num" id="marginValue">₹0</div>
-              <div class="stat-foot">Before expenses and tax</div>
-            </div>
-            <div class="stat">
-              <div class="stat-top">Categories <span class="stat-icon">▦</span></div>
-              <div class="stat-num" id="categoryTotal">0</div>
-              <div class="stat-foot">Categories in use</div>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2>Category stock distribution</h2>
-                <p>Current units grouped by category</p>
-              </div>
-            </div>
-            <div id="analyticsBars"></div>
           </div>
         </section>
         <section class="section" id="page-settings">
@@ -1622,10 +1622,15 @@
     }
     function img(p) { return hasLocalImage(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">` : `<span class="emoji">${(categories[p.cat] || categories.other).emoji}</span>` }
     function badge(p) { let st = status(p); return `<span class="stock-tag ${st === 'critical' ? 'tag-critical' : st === 'low' ? 'tag-low' : ''}" style="${st === 'good' ? 'background:#dcfce7;color:#166534' : ''}">${st === 'critical' ? 'CRITICAL' : st === 'low' ? 'LOW STOCK' : 'IN STOCK'}</span>` }
-    function navigate(next) { page = next; document.querySelectorAll('.section').forEach(x => x.classList.remove('active')); document.getElementById('page-' + next).classList.add('active'); document.querySelectorAll('.nav [data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === next)); document.getElementById('pageTitle').textContent = ({ dashboard: 'Overview', products: 'All products', critical: 'Critical stock', low: 'Low stock', analytics: 'Analytics', settings: 'Settings & data' })[next]; document.getElementById('sidebar').classList.remove('open'); render() }
+    const app = document.querySelector('.app'), sidebar = document.getElementById('sidebar'), menuBtn = document.getElementById('menuBtn'), sidebarMenuBtn = document.getElementById('sidebarMenuBtn');
+    function syncSidebarToggle() { let expanded = window.matchMedia('(max-width: 760px)').matches ? sidebar.classList.contains('open') : !app.classList.contains('sidebar-collapsed'); menuBtn.hidden = expanded; sidebarMenuBtn.hidden = !expanded; [menuBtn, sidebarMenuBtn].forEach(button => { button.setAttribute('aria-expanded', String(expanded)); button.setAttribute('aria-label', expanded ? 'Hide sidebar' : 'Show sidebar') }) }
+    function navigate(next) { page = next; document.querySelectorAll('.section').forEach(x => x.classList.remove('active')); document.getElementById('page-' + next).classList.add('active'); document.querySelectorAll('.nav [data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === next)); document.getElementById('pageTitle').textContent = ({ dashboard: 'Overview', products: 'All products', critical: 'Critical stock', low: 'Low stock', settings: 'Settings & data' })[next]; sidebar.classList.remove('open'); syncSidebarToggle(); render() }
     document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
     document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.goto)));
-    document.getElementById('menuBtn').onclick = () => document.getElementById('sidebar').classList.toggle('open');
+    function toggleSidebar() { if (window.matchMedia('(max-width: 760px)').matches) sidebar.classList.toggle('open'); else app.classList.toggle('sidebar-collapsed'); syncSidebarToggle() }
+    menuBtn.onclick = sidebarMenuBtn.onclick = toggleSidebar;
+    window.addEventListener('resize', syncSidebarToggle);
+    syncSidebarToggle();
     document.getElementById('globalSearch').addEventListener('input', e => { search = e.target.value.toLowerCase(); navigate('products'); document.getElementById('globalSearch').focus() });
     document.getElementById('addBtn').onclick = document.getElementById('addBtn2').onclick = document.getElementById('addNav').onclick = () => openModal();
     function openModal(id) { let p = inventory.find(x => x.id === id) || {}; document.getElementById('productForm').reset(); document.getElementById('pId').value = p.id || ''; document.getElementById('modalTitle').textContent = id ? 'Product details & upgrade' : 'Add new product'; document.getElementById('modalSubtitle').textContent = id ? 'Edit product information, pricing and stock' : 'Add all important product information to your catalogue'; document.getElementById('deleteProductBtn').classList.toggle('hidden', !id); for (let [field, key] of Object.entries({ pName: 'name', pBarcode: 'barcode', pCategory: 'cat', pUnit: 'unit', pQty: 'qty', pMin: 'min', pCost: 'cost', pPrice: 'price', pSupplier: 'supplier', pExpiry: 'expiry', pImage: 'image', pNotes: 'notes' })) { document.getElementById(field).value = p[key] ?? (field === 'pCategory' ? 'snacks' : field === 'pUnit' ? 'pcs' : '') } document.getElementById('productModal').classList.add('open') }
@@ -1783,7 +1788,6 @@
     function productRows(items) { if (!items.length) return '<div class="empty">No products found. Add a product to get started.</div>'; return `<table class="table"><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>STOCK</th><th>PRICE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody>${items.map(p => `<tr><td><div class="table-product"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">` : (categories[p.cat] || categories.other).emoji}</div><div><strong onclick="openProduct(${p.id})">${esc(p.name)}</strong><small>${esc(p.barcode || 'No barcode')}</small></div></div></td><td>${(categories[p.cat] || categories.other).label}</td><td><b>${p.qty} ${esc(p.unit)}</b><small style="display:block;color:#94a3b8">Min ${p.min}</small></td><td>${money(p.price)}</td><td>${badge(p)}</td><td><button class="small-btn" onclick="adjust(${p.id},-1)">−</button> <button class="small-btn" onclick="adjust(${p.id},1)">＋</button> <button class="small-btn" onclick="openProduct(${p.id})">Edit</button></td></tr>`).join('')}</tbody></table>` }
     function render() {
       let critical = inventory.filter(p => status(p) === 'critical'), low = inventory.filter(p => status(p) !== 'good'); document.getElementById('statTotal').textContent = inventory.length; document.getElementById('statLow').textContent = low.length; document.getElementById('statCritical').textContent = critical.length; document.getElementById('criticalNav').textContent = critical.length;
-      let catCounts = Object.keys(categories).map(k => ({ k, n: inventory.filter(p => p.cat === k).reduce((a, p) => a + Number(p.qty || 0), 0) })); let max = Math.max(1, ...catCounts.map(x => x.n)); document.getElementById('categoryChart').innerHTML = catCounts.map(x => `<div class="bar-col"><div class="bar-value">${x.n.toLocaleString('en-IN')}</div><div class="bar" style="height:${Math.max(3, x.n / max * 72)}%;background:linear-gradient(180deg,${categories[x.k].color},${categories[x.k].color}99)"></div><div class="bar-label">${categories[x.k].label.split(' ')[0]}</div></div>`).join('');
       document.getElementById('attentionPreview').innerHTML = critical.length ? critical.slice(0, 5).map(p => `<div class="attention-item"><div class="mini-thumb">${hasLocalImage(p) ? `<img src="${esc(p.image)}" style="width:100%;height:100%;object-fit:cover">` : (categories[p.cat] || categories.other).emoji}</div><div class="attention-info"><strong>${esc(p.name)}</strong><small>${p.qty} ${esc(p.unit)} left · minimum ${p.min}</small></div>${badge(p)}<button class="small-btn" onclick="openProduct(${p.id})">↗</button></div>`).join('') : '<div class="empty">🎉 No critical stock items. Great work!</div>';
       document.getElementById('recentTable').innerHTML = productRows([...inventory].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')).slice(0, 5));
       let cats = document.getElementById('categoryFilters'); cats.innerHTML = `<button class="chip ${filter === 'all' ? 'active' : ''}" data-cat="all">All products</button>` + Object.entries(categories).map(([k, v]) => `<button class="chip ${filter === k ? 'active' : ''}" data-cat="${k}">${v.emoji} ${v.label}</button>`).join(''); cats.querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.cat; render() });
@@ -1791,7 +1795,6 @@
       document.getElementById('productGrid').innerHTML = items.length ? items.map(p => `<article class="product-card"><div class="product-image">${hasLocalImage(p) ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="emoji" style="display:none">${(categories[p.cat] || categories.other).emoji}</span>` : `<span class="emoji">${(categories[p.cat] || categories.other).emoji}</span>`}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:7px"><span class="eyebrow">${(categories[p.cat] || categories.other).label}</span>${badge(p)}</div><h3 onclick="openProduct(${p.id})">${esc(p.name)}</h3><div class="product-meta"><span>${p.qty} ${esc(p.unit)} available</span><span>Min: ${p.min}</span></div><div class="product-bottom"><div><div class="price">${money(p.price)}</div><div class="product-meta">Purchase ${money(p.cost)}</div></div><div class="card-actions"><button class="small-btn" onclick="adjust(${p.id},-1)">−</button><button class="small-btn" onclick="adjust(${p.id},1)">＋</button><button class="small-btn" onclick="openProduct(${p.id})">✎</button></div></div></article>`).join('') : '<div class="empty" style="grid-column:1/-1">No products match your search.</div>';
       document.getElementById('productTable').innerHTML = productRows(items); document.getElementById('productGrid').classList.toggle('hidden', view !== 'grid'); document.getElementById('productTable').classList.toggle('hidden', view !== 'table'); document.getElementById('gridView').classList.toggle('active', view === 'grid'); document.getElementById('tableView').classList.toggle('active', view === 'table');
       document.getElementById('criticalCaption').textContent = critical.length + ' critical products'; document.getElementById('criticalTable').innerHTML = productRows(critical); document.getElementById('lowTable').innerHTML = productRows(low);
-      let units = inventory.reduce((a, p) => a + Number(p.qty || 0), 0), sales = inventory.reduce((a, p) => a + Number(p.price || 0) * Number(p.qty || 0), 0), cost = inventory.reduce((a, p) => a + Number(p.cost || 0) * Number(p.qty || 0), 0); document.getElementById('unitsTotal').textContent = units.toLocaleString('en-IN'); document.getElementById('salesValue').textContent = money(sales); document.getElementById('marginValue').textContent = money(sales - cost); document.getElementById('categoryTotal').textContent = new Set(inventory.map(p => p.cat)).size; document.getElementById('analyticsBars').innerHTML = catCounts.map(x => `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px"><b>${categories[x.k].emoji} ${categories[x.k].label}</b><span class="muted">${x.n} units</span></div><div style="height:9px;background:#f1f5f9;border-radius:20px;overflow:hidden"><div style="height:100%;width:${x.n / max * 100}%;background:${categories[x.k].color};border-radius:20px"></div></div></div>`).join('')
     }
     document.getElementById('sortSelect').onchange = render; document.getElementById('notifyBtn').onclick = () => { navigate('critical'); toast(inventory.filter(p => status(p) === 'critical').length ? inventory.filter(p => status(p) === 'critical').length + ' critical products need attention' : 'No critical stock alerts') }
     document.getElementById('gridView').onclick = () => { view = 'grid'; render() }; document.getElementById('tableView').onclick = () => { view = 'table'; render() };
@@ -1799,7 +1802,7 @@
     function exportJSON(items = inventory) { download('smartstock-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(items, null, 2), 'application/json') }
     function exportCSV(items = inventory) { let keys = ['name', 'barcode', 'cat', 'qty', 'unit', 'min', 'cost', 'price', 'supplier', 'expiry', 'notes']; let csv = [keys.join(','), ...items.map(p => keys.map(k => '"' + String(p[k] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n'); download('smartstock-products.csv', csv, 'text/csv') }
     document.getElementById('movementExport').onclick = () => { let keys = ['at', 'type', 'name', 'barcode', 'qty', 'unit', 'before', 'after', 'unitPrice', 'note']; let csv = [keys.join(','), ...movements.map(m => keys.map(k => '"' + String(m[k] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n'); download('smartstock-stock-movements.csv', csv, 'text/csv') };
-    ['exportBtn', 'settingsExport'].forEach(id => document.getElementById(id).onclick = () => exportJSON()); document.getElementById('csvBtn').onclick = () => exportCSV(); document.getElementById('criticalExport').onclick = () => exportCSV(inventory.filter(p => status(p) === 'critical')); document.getElementById('analyticsExport').onclick = () => exportCSV();
+    ['exportBtn', 'settingsExport'].forEach(id => document.getElementById(id).onclick = () => exportJSON()); document.getElementById('csvBtn').onclick = () => exportCSV(); document.getElementById('criticalExport').onclick = () => exportCSV(inventory.filter(p => status(p) === 'critical'));
     document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click(); document.getElementById('importFile').onchange = async e => { let f = e.target.files[0]; if (!f) return; try { let arr = JSON.parse(await f.text()); if (!Array.isArray(arr)) throw Error(); if (confirm('Replace current inventory with ' + arr.length + ' imported products?')) { inventory = arr; save(); render(); toast('Backup imported successfully') } } catch (err) { toast('Invalid backup file.') } e.target.value = '' };
     document.getElementById('clearBtn').onclick = () => { if (confirm('This will permanently remove all inventory saved in this browser. Continue?')) { inventory = []; save(); render(); toast('Inventory cleared') } };
     document.getElementById('themeBtn').onclick = () => { let dark = document.body.dataset.theme !== 'dark'; document.body.dataset.theme = dark ? 'dark' : ''; if (dark) { document.documentElement.style.setProperty('--bg', '#0f172a'); document.documentElement.style.setProperty('--surface', '#172033'); document.documentElement.style.setProperty('--text', '#e5e7eb'); document.documentElement.style.setProperty('--line', '#334155'); document.querySelectorAll('.panel,.stat,.product-card,.topbar,.product-modal').forEach(x => x.style.background = '#172033') } else location.reload() };
